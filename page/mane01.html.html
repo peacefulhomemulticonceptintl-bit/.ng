@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peaceful Home · Image Upscaler Studio</title>
+<style>
+:root{--green:#064b2c;--gold:#f4c542;--ink:#17251d;--muted:#66756b;--line:#dce6de}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eef4ef,#e4ece6);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(110deg,#10291d,#175338);color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header strong{font-size:19px}header small{display:block;color:#cce1d1;margin-top:4px}
+a,button{font:inherit}.nav{color:#173522;background:#f4c542;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px}
+main{max-width:1200px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px}
+.panel,.preview{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px #10291d12;padding:20px;min-width:0}
+h1{font-size:22px;margin:0 0 8px}p{font-size:13px;line-height:1.55;color:var(--muted)}
+label{display:block;font-size:13px;font-weight:750;margin:15px 0;color:#304439}
+input,select{display:block;width:100%;margin-top:7px;padding:10px;border:1px solid #cad8cd;border-radius:9px;background:white;color:#20352a}
+input[type=range]{padding:0;accent-color:#167746}
+input[type=file]{font-size:12px}
+button{border:0;border-radius:10px;padding:12px 15px;background:#174b31;color:white;font-weight:800;cursor:pointer}
+button.gold{background:var(--gold);color:#17251d}button:disabled{opacity:.5;cursor:wait}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.preview{display:flex;flex-direction:column;gap:14px}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.canvas-wrap{min-height:420px;display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px;border-radius:12px;background-color:#e9efea;background-image:linear-gradient(45deg,#dce5de 25%,transparent 25%),linear-gradient(-45deg,#dce5de 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dce5de 75%),linear-gradient(-45deg,transparent 75%,#dce5de 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}
+canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain;box-shadow:0 8px 25px #0002;background:white}
+#status{padding:10px 12px;border:1px solid #e0ebe2;background:#f3f8f4;border-radius:10px;font-size:12px;overflow-wrap:anywhere}
+.note{font-size:11px;color:#738177}
+@media(max-width:850px){main{grid-template-columns:1fr}.canvas-wrap{min-height:260px}canvas{max-height:65vh}}
+</style>
+</head>
+<body>
+<header><div><strong>Peaceful Home · Image Upscaler Studio</strong><small>Resize, sharpen and export images up to 8K</small></div><a class="nav" href="index.html">← Flyer Studio Pro</a></header>
+<main>
+<section class="panel">
+<h1>Image enhancement</h1>
+<p>Upload a photo, choose an output size and adjust sharpness. The app works locally in your browser; your image is not uploaded to a server.</p>
+<label>Choose image<input id="file" type="file" accept="image/*"></label>
+<label>Output resolution<select id="resolution"><option value="2">2K · longest edge 2048 px</option><option value="4" selected>4K · longest edge 4096 px</option><option value="8">8K · longest edge 7680 px</option></select></label>
+<label>Output format<select id="format"><option value="image/png">PNG · lossless</option><option value="image/jpeg">JPEG · smaller file</option></select></label>
+<label>JPEG quality <span id="qualityVal">95%</span><input id="quality" type="range" min="60" max="100" value="95"></label>
+<label>Sharpening <span id="sharpVal">20%</span><input id="sharp" type="range" min="0" max="100" value="20"></label>
+<p class="note">The original aspect ratio is preserved automatically.</p>
+<div class="actions"><button id="process">Enhance preview</button><button class="gold" id="download" disabled>Download image</button></div>
+<p class="note">Important: enlargement improves pixel dimensions and can apply mild sharpening, but it cannot recreate genuine details missing from a low-resolution original. For very large 8K images, use a modern computer with sufficient memory.</p>
+<div id="status" role="status" aria-live="polite">Choose an image to begin.</div>
+</section>
+<section class="preview">
+<div class="preview-head"><div><h1>Preview</h1><p id="dimensions">Original and enhanced image preview</p></div></div>
+<div class="canvas-wrap"><canvas id="canvas"></canvas></div>
+<p class="note">The preview is scaled to fit this panel. The downloaded file uses the full selected pixel dimensions.</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),file=$('file'),canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+let original=null,filename='peaceful-home-image',ready=false;
+$('quality').addEventListener('input',()=> $('qualityVal').textContent=$('quality').value+'%');
+$('sharp').addEventListener('input',()=> $('sharpVal').textContent=$('sharp').value+'%');
+function status(message,error=false){$('status').textContent=message;$('status').style.borderColor=error?'#f1b9b1':'#e0ebe2';}
+file.addEventListener('change',()=>{
+ const f=file.files&&file.files[0];if(!f)return;
+ if(!f.type.startsWith('image/')){status('Please choose a valid image file.',true);return;}
+ const url=URL.createObjectURL(f),img=new Image();
+ img.onload=()=>{original=img;filename=f.name.replace(/\.[^.]+$/,'')||'peaceful-home-image';canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);$('dimensions').textContent='Original: '+img.naturalWidth+' × '+img.naturalHeight+' px';$('download').disabled=true;ready=false;status('Image loaded. Choose settings and select Enhance preview.');URL.revokeObjectURL(url);};
+ img.onerror=()=>{status('The selected image could not be opened.',true);URL.revokeObjectURL(url);};img.src=url;
+});
+function sharpen(imageData,amount){
+ if(amount<=0)return imageData;
+ const {data,width,height}=imageData,src=new Uint8ClampedArray(data),a=amount/100*.65;
+ for(let y=1;y<height-1;y++)for(let x=1;x<width-1;x++){
+  const i=(y*width+x)*4;
+  for(let c=0;c<3;c++){
+   const blur=(src[i-4+c]+src[i+4+c]+src[i-width*4+c]+src[i+width*4+c])/4;
+   data[i+c]=Math.max(0,Math.min(255,src[i+c]+(src[i+c]-blur)*a));
+  }
+ }
+ return imageData;
+}
+$('process').addEventListener('click',()=>{
+ if(!original){status('Upload an image first.',true);return;}
+ const btn=$('process');btn.disabled=true;ready=false;
+ try{
+  const maxEdge=Number($('resolution').value)*960;
+  const ratio=maxEdge/Math.max(original.naturalWidth,original.naturalHeight);
+  const width=Math.max(1,Math.round(original.naturalWidth*ratio)),height=Math.max(1,Math.round(original.naturalHeight*ratio));
+  canvas.width=width;canvas.height=height;
+  const c=canvas.getContext('2d',{willReadFrequently:true});c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(original,0,0,width,height);
+  const amount=Number($('sharp').value);
+  if(amount>0&&width*height<=18000000){const pixels=c.getImageData(0,0,width,height);c.putImageData(sharpen(pixels,amount),0,0);}else if(amount>0){status('8K preview generated. Sharpening was skipped to protect browser memory; lower the resolution to apply sharpening.');}
+  $('dimensions').textContent='Enhanced: '+width+' × '+height+' px · '+(width*height/1000000).toFixed(1)+' MP';
+  ready=true;$('download').disabled=false;status('Preview ready. Download your enhanced image when satisfied.');
+ }catch(err){status('Could not process this size. Try a lower resolution or a smaller source image. '+(err.message||''),true);}
+ finally{btn.disabled=false;}
+});
+$('download').addEventListener('click',()=>{
+ if(!ready)return;
+ const mime=$('format').value,quality=Number($('quality').value)/100;
+ canvas.toBlob(blob=>{
+  if(!blob){status('Could not create the download. Try PNG or a lower resolution.',true);return;}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename+'-'+canvas.width+'x'+canvas.height+(mime==='image/png'?'.png':'.jpg');
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  status('Download prepared: '+canvas.width+' × '+canvas.height+' px.');
+ },mime,quality);
+});
+})();
+</script>
+</body>
+</html>

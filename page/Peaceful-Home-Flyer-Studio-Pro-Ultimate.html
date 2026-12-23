@@ -1,0 +1,837 @@
+<!doctype html>
+
+
+
+<html lang="en">
+
+
+
+<head>
+
+
+
+<meta charset="utf-8">
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+<title>Peaceful Home — Editable Flyer Studio Pro</title>
+
+
+
+<style>
+
+
+
+:root{--green:#064b2c;--gold:#f4c542;--ink:#14231b;--paper:#fffdf6;--muted:#637267;--panel:#fff;--line:#dbe5dc;--shadow:0 16px 45px #071d1220}
+
+
+
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#edf2ed}button,input,select{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:10;background:#10291d;color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 5px 22px #0002}.brand-title strong{display:block;font-size:18px}.brand-title span{font-size:12px;color:#c8e2d0}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #ffffff45;background:#193d2b;color:#fff;padding:10px 13px;border-radius:10px;font-weight:700;font-size:12px}.btn-gold{background:var(--gold);color:#15261b;border-color:var(--gold)}.workspace{width:100%;max-width:none;height:calc(100vh - 78px);height:calc(100dvh - 78px);margin:0;padding:14px;display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);gap:14px;align-items:stretch;overflow:hidden}.editor,.preview-area{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-height:0}.editor{padding:18px;height:100%;max-height:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable}.editor::-webkit-scrollbar,.flyer-wrap::-webkit-scrollbar{width:11px}.editor::-webkit-scrollbar-thumb,.flyer-wrap::-webkit-scrollbar-thumb{background:#9aafa0;border:3px solid #f5f8f5;border-radius:20px}.editor::-webkit-scrollbar-track,.flyer-wrap::-webkit-scrollbar-track{background:#f1f5f1;border-radius:20px}.eyebrow{font-size:10px;letter-spacing:.18em;font-weight:800;color:#16804b}.editor h1,.preview-heading h2{margin:5px 0 8px}.editor p{font-size:12px;line-height:1.5;color:var(--muted)}.editor label{display:block;font-size:12px;font-weight:700;margin:12px 0;color:#304439}.editor input:not([type=color]):not([type=range]):not([type=checkbox]),.editor select{display:block;width:100%;margin-top:5px;border:1px solid #cbd8ce;border-radius:8px;padding:9px;background:#fff;color:#20352a}.editor input[type=color]{display:block;width:100%;height:34px;border:1px solid #d4ded6;border-radius:8px;background:#fff;margin-top:5px;padding:3px}.editor input[type=range]{display:block;width:100%;margin-top:9px;accent-color:#167746}.editor details{border-top:1px solid #e2eae3;margin-top:15px;padding-top:12px}.editor summary{font-size:13px;font-weight:800;color:#145a36;cursor:pointer}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.help{font-size:11px!important}.preview-area{padding:18px;min-width:0;height:100%;display:flex;flex-direction:column;overflow:hidden}.preview-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.size-pill{font-size:11px;border-radius:99px;padding:7px 10px;background:#edf5ef;color:#315741}.flyer-wrap{display:flex;flex:1 1 auto;justify-content:center;align-items:flex-start;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:12px;background:#e7ece8;border-radius:12px;min-height:0;min-width:0}.flyer{--card-shape:12px;--card-bg:#fffdf6;--card-border:#f4c542;--text-color:#14231b;--icon-color:#064b2c;position:relative;isolation:isolate;width:min(100%,510px);aspect-ratio:9/16;min-width:280px;overflow:hidden;background:var(--paper);color:var(--text-color);box-shadow:0 10px 35px #172a1e25;border:1px solid #d9e0d9;container-type:inline-size}.flyer:before{content:none}.header-section,.middle-section{position:absolute;left:0;width:100%;pointer-events:auto;transform-origin:center center}.header-section{top:0;height:23%;background:var(--header-bg,linear-gradient(135deg,var(--green),#0b7042));border:0;z-index:0}.middle-section{top:23%;height:65%;background:var(--paper);border:0;z-index:0}.header-section,.middle-section,.footer-band{touch-action:none;cursor:move}.top-ribbon{position:absolute;top:0;left:0;width:100%;height:1.2%;background:var(--gold)}.brand-lockup{position:absolute;left:5%;top:4%;width:60%;display:flex;align-items:center;gap:3%;color:#fff}.brand-icon{width:19%;aspect-ratio:1;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff2;font-size:clamp(10px,2.3cqw,15px);color:var(--gold)}.brand-icon img{width:100%;height:100%;object-fit:contain}.brand-name{font-size:clamp(13px,3.6cqw,22px);font-weight:900;line-height:1}.brand-sub{font-size:clamp(5px,1.3cqw,8px);font-weight:700;margin-top:4px}.brand-lockup small{font-size:clamp(5px,1.1cqw,7px);color:var(--gold);font-weight:800}.slogan-container{position:absolute;right:4%;top:4%;width:33%;text-align:center}.slogan{padding:2.5% 3%;border:1px solid var(--gold);border-radius:999px;background:#082e1cdd;font-size:clamp(7px,1.8cqw,11px);line-height:1.2;letter-spacing:.04em;text-transform:uppercase;font-weight:900;color:var(--gold);overflow-wrap:anywhere;cursor:text}.slogan:focus{outline:2px solid #fff;outline-offset:2px}.house-photo{position:absolute;top:18%;left:0;width:100%;height:20%;overflow:hidden;background:linear-gradient(135deg,#b8cdb9,#edf0e5)}.house-photo img{width:100%;height:100%;object-fit:cover}.slogan-ribbon-line{position:absolute;z-index:3;top:35%;right:3%;background:var(--gold);color:var(--green);padding:1.5% 4%;font-size:clamp(8px,2cqw,12px);font-weight:900;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%);max-width:72%;text-align:center}.seal-photo{display:none}.headline-block{position:absolute;top:39%;left:5%;width:90%;text-align:center}.question{font-size:clamp(10px,2.5cqw,15px);font-weight:800}.headline{font-size:clamp(25px,7.8cqw,45px);line-height:.98;letter-spacing:-.04em;font-weight:1000;color:var(--green);text-shadow:1px 2px 0 #fff}.headline.second{color:#bb8b0b}.support{font-size:clamp(9px,2.4cqw,14px);font-weight:800;margin-top:2%}.location{font-size:clamp(7px,1.8cqw,11px);font-weight:800;margin-top:1.5%;color:var(--green)}.icon-mark{color:var(--icon-color);font-weight:900}.bg-behind-girl{position:absolute;top:56%;right:0;width:38%;height:17%;overflow:hidden;z-index:1}.bg-behind-girl img{width:100%;height:100%;object-fit:cover}.model-photo{position:absolute;right:1%;top:53%;width:40%;height:22%;object-fit:contain;object-position:bottom;z-index:2}.offers{position:absolute;top:57%;left:4%;width:66%;height:20%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2.5%;z-index:4}.offer{min-width:0;overflow:hidden;background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:var(--card-shape);padding:4%;display:flex;flex-direction:column;justify-content:center;box-shadow:0 2px 5px #0001;color:var(--text-color)}.offer-location{font-size:clamp(4px,1.05cqw,6.5px);font-weight:800;line-height:1.1;overflow-wrap:anywhere;color:var(--icon-color)}.offer-main{display:flex;align-items:baseline;gap:3%;flex-wrap:wrap;margin-top:2%}.offer-main span{font-size:clamp(5px,1.1cqw,7px)}.offer-main strong{font-size:clamp(10px,2.6cqw,15px);color:var(--green);line-height:1}.offer-main small{font-size:clamp(5px,1.15cqw,7px);font-weight:800}.offer-title{font-size:clamp(4px,1.05cqw,6.5px);margin-top:3%;font-weight:700}.trust-row{position:absolute;left:4%;right:4%;top:79%;display:flex;justify-content:space-between;gap:1%;font-size:clamp(5px,1.2cqw,7px);font-weight:800;color:var(--green)}.trust-row>span{display:flex;align-items:center;gap:2px}.office-address{position:absolute;left:5%;right:5%;top:83%;font-size:clamp(6px,1.45cqw,9px);line-height:1.25;text-align:center;font-weight:700;color:var(--text-color)}.footer-band{position:absolute;bottom:0;left:0;width:100%;height:12%;background:var(--green);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:5%;padding:2% 5%}.contact-item{font-size:clamp(7px,1.8cqw,11px);font-weight:800;overflow-wrap:anywhere}.contact-item .icon-mark{color:var(--gold)}.footer-slogan{position:absolute;right:4%;bottom:6%;font-size:clamp(5px,1.2cqw,7px);font-weight:800;color:var(--gold);max-width:42%;text-align:right}.flyer[data-shape="rectangle"] .offer{border-radius:0}.flyer[data-shape="rounded"] .offer{border-radius:12px}.flyer[data-shape="circle"] .offers{height:25%;top:54%;grid-template-columns:1fr 1fr;gap:2%}.flyer[data-shape="circle"] .offer{border-radius:50%;aspect-ratio:1;padding:10%;text-align:center;align-items:center;justify-content:center}.flyer[data-shape="circle"] .offer-location{display:none}.flyer[data-shape="circle"] .offer-title{display:none}.flyer[data-shape="circle"] .offer-main{display:flex;flex-direction:column;align-items:center;gap:3%}.flyer[data-shape="parallelogram"] .offer{border-radius:0;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);padding-left:12%;padding-right:12%}.flyer[data-shape="pill"] .offer{border-radius:999px}.flyer[data-shape="hexagon"] .offer{border-radius:0;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);padding-left:13%;padding-right:13%}.flyer[data-shape="diamond"] .offer{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:15%;text-align:center}.flyer[data-shape="diamond"] .offer-location,.flyer[data-shape="diamond"] .offer-title{display:none}.flyer[data-shape="diamond"] .offer-main{flex-direction:column;align-items:center;gap:2%}.export-note{font-size:12px;color:#64756a;line-height:1.5}.status-error{color:#b42318}.small-btn{width:100%;margin-top:5px;padding:8px;border-radius:8px;border:1px solid #d3ded5;background:#f6faf7;font-size:11px;font-weight:700}.hidden{display:none!important}.brand-lockup,.slogan-container,.headline-block,.offers,.house-photo,.footer-band{transition:background-color .15s,border-color .15s}.editor input[type=file]{font-size:11px;padding:7px}
+
+
+
+@media(max-width:900px){.workspace{height:auto;min-height:calc(100dvh - 78px);grid-template-columns:1fr;grid-template-rows:minmax(260px,48dvh) minmax(520px,1fr);overflow:visible}.editor{height:100%;max-height:none;overflow-y:auto}.preview-area{height: min(82dvh,900px);min-height:520px}.flyer{width:min(100%,510px)}.topbar{position:sticky;top:0}}@media(max-width:480px){.workspace{padding:8px;grid-template-rows:minmax(250px,45dvh) minmax(520px,1fr);gap:10px}.preview-area,.editor{padding:12px}.top-actions .btn{padding:8px;font-size:11px}.flyer{min-width:260px}.preview-area{height:78dvh;min-height:500px}}
+
+
+
+
+/* Studio Pro polish */
+:root{color-scheme:light}
+body{background:radial-gradient(circle at 15% 0%,#f7fbf7 0,#edf2ed 42%,#e7eee8 100%)}
+.topbar{backdrop-filter:blur(16px);background:linear-gradient(110deg,#10291df5,#17452df5)}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover:not(:disabled),.small-btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px #092b1722}
+.btn:focus-visible,.small-btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e6b92e;outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.editor,.preview-area{box-shadow:0 18px 55px #092b1710;border-color:#d7e3d9}
+.editor{background:linear-gradient(180deg,#fff,#fbfdfb)}
+.editor details{border-top:1px solid #e6eee7;padding-bottom:3px}
+.editor summary{padding:5px 0;letter-spacing:.01em}
+.editor input:not([type=color]):not([type=range]):not([type=checkbox]),.editor select{transition:border-color .18s,box-shadow .18s}
+.editor input:focus,.editor select:focus{border-color:#258451;box-shadow:0 0 0 3px #25845118;outline:0}
+.flyer{transition:box-shadow .2s ease}
+.flyer-wrap{background-color:#e8eee9;background-image:linear-gradient(45deg,#dce5de 25%,transparent 25%),linear-gradient(-45deg,#dce5de 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#dce5de 75%),linear-gradient(-45deg,transparent 75%,#dce5de 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}
+.offer{transition:transform .18s ease,box-shadow .18s ease}
+.offer:hover{box-shadow:0 6px 16px #0002}
+#status{padding:10px 12px;border-radius:10px;background:#f3f8f4;border:1px solid #e0ebe2;min-height:38px}
+#status.status-error{background:#fff4f2;border-color:#ffd5cf;color:#a42a1c}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Extended studio controls and layer canvas */
+#flyer .user-layer{position:absolute;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);min-width:5%;min-height:2%;max-width:90%;cursor:move;touch-action:none;user-select:none;outline:1px dashed #f4c542;outline-offset:3px}
+#flyer .user-layer.selected{outline:2px solid #16804b;outline-offset:4px}
+#flyer .user-layer.text-layer{font-size:clamp(12px,4cqw,24px);font-weight:900;color:#064b2c;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 2px #fff9;padding:1.5%;background:#ffffffb8;border-radius:8px}
+#flyer .user-layer.image-layer{height:auto;object-fit:contain;max-height:70%;pointer-events:auto}
+#flyer[data-template="premium"]{--green:#171717;--gold:#d9ad45;--paper:#fffaf0;--text-color:#211d16}
+#flyer[data-template="blue"]{--green:#123d83;--gold:#f2c94c;--paper:#f5f8ff;--text-color:#14233d}
+#flyer[data-template="clean"]{--green:#ffffff;--gold:#16734a;--paper:#ffffff;--text-color:#1e3028}
+#flyer[data-template="clean"] .header-section{background:linear-gradient(135deg,#fff,#e8f2eb);border-bottom:3px solid #16734a}
+#flyer[data-template="clean"] .brand-lockup{color:#173b2b}
+#flyer[data-template="clean"] .brand-icon{background:#16734a;color:#fff}
+#flyer[data-template="clean"] .slogan{background:#16734a;color:#fff;border-color:#16734a}
+#flyer[data-template="premium"] .header-section{background:linear-gradient(135deg,#101010,#34302a)}
+#flyer[data-template="blue"] .header-section{background:linear-gradient(135deg,#102b61,#2364b7)}
+@media(max-width:900px){#layerSelect{min-width:0}}
+#flyer .house-photo{top:18%;height:28%}
+.model-photo{right:1%;top:53%;width:34%;height:26%;object-fit:contain;object-position:center top}
+
+</style>
+
+
+
+</head>
+
+
+
+<body>
+
+
+
+<header class="topbar"><div class="brand-title"><strong>Peaceful Home · Flyer Studio Pro</strong><span>Per-item colour, card shapes and up to 8 offers</span></div><div class="top-actions"><a class="btn" href="Mane.html">Mane Upscaler</a><button class="btn" id="undoBtn" type="button" aria-label="Undo last flyer edit" disabled>Undo</button><button class="btn" id="redoBtn" type="button" aria-label="Redo flyer edit" disabled>Redo</button><button class="btn" id="resetBtn">Reset sample</button><button class="btn" id="copyBtn">Copy flyer image</button><button class="btn btn-gold" id="downloadBtn">Download flyer PNG</button></div></header>
+
+
+
+<main class="workspace">
+
+
+
+<aside class="editor" id="editorPanel">
+
+
+
+<div class="editor-heading"><span class="eyebrow">EDIT YOUR DESIGN</span><h1>Flyer controls</h1><p>Change text, colours, shapes, card count, and sizes. Select the green header, middle white section, footer, cards, text, icons or images to move and resize each independently.</p></div>
+
+
+
+<p class="help">Your edits and uploaded photos are saved automatically in this browser on this device.</p>
+
+
+
+<label>Company name<input data-field="company" value="PEACEFUL HOME"></label>
+
+
+
+<label>Company subtitle<input data-field="subtitle" value="MULTICONCEPT INTERNATIONAL LTD."></label>
+
+
+
+<label>Logo placeholder text<input data-field="logoText" value="PH"></label>
+
+<p class="help">Click the placeholder in the preview to edit it, or type here. Upload a logo to replace it.</p>
+
+<details open><summary>Logo holder appearance</summary><div class="grid2"><label>Holder shape<select id="logoShape"><option value="circle">Circle</option><option value="rounded">Rounded square</option><option value="square">Square</option><option value="pill">Pill</option><option value="hexagon">Hexagon</option><option value="parallelogram">Parallelogram</option><option value="diamond">Diamond</option></select></label><label>Holder fill<input type="color" id="logoBg" value="#0b7042"></label><label>Holder border<input type="color" id="logoBorder" value="#f4c542"></label><label>Holder size<input type="range" id="logoSize" min="12" max="30" value="19"><span id="logoSizeVal">19%</span></label></div></details>
+
+
+
+<label>Top slogan<input data-field="slogan" value="Invest in Land. Secure Your Future."></label>
+
+<p class="help">Click the slogan in the preview to edit it there, or type here. Changes save automatically.</p>
+
+
+
+<div class="grid2"><label>Top question<input data-field="question" value="Are you an investor?"></label><label>Headline<input data-field="headline" value="EARN MORE"></label></div>
+
+
+
+<label>Headline second line<input data-field="headline2" value="WITH US"></label><label>Supporting message<input data-field="support" value="Own Your Dream Land Today"></label>
+
+
+
+<label>Location line<input data-field="location" value="Delta & Anambra State"></label><label>Offer location<input data-field="offerLocation" value="UNIVERSITY ASABA / IBUSA ROAD"></label>
+
+
+
+<label>Number of cards / offers (maximum 8)<select id="offerCount"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+
+
+
+<div id="offerFields"></div>
+
+
+
+<label>Land title<input data-field="title" value="Land Title: Deed of Assignment"></label>
+
+
+
+<label>Phone number<input data-field="phone" value="+234 812 891 5826"></label><label>Email address<input data-field="email" value="peacefulhomemulticonceptintl@gmail.com"></label><label>Office address<input data-field="address" value="Sommy Pat, Cymai Memory Plaza, No. 1 Okobri Crescent, off Akwakor Road, Asaba, Delta State."></label><label>Ribbon text<input data-field="sloganRibbon" value="★ SPECIAL OFFER ★"></label><label>Footer slogan<input data-field="footerSlogan" value="Your Dream Home, Our Priority"></label>
+
+
+
+<details open><summary>Card shapes and layout</summary>
+
+
+
+<label>Shape for all offer cards<select id="cardShape"><option value="rounded">Rounded rectangle</option><option value="rectangle">Rectangle / square corners</option><option value="circle">Circle</option><option value="parallelogram">Parallelogram</option><option value="pill">Pill / capsule</option><option value="hexagon">Hexagon</option><option value="diamond">Diamond</option></select></label>
+
+
+
+<label>Card corner roundness<input id="roundness" type="range" min="0" max="40" value="12"><span id="roundnessVal">12 px</span></label>
+
+
+
+<label>Card gap<input id="cardGap" type="range" min="0" max="8" value="2.5" step=".5"><span id="cardGapVal">2.5%</span></label>
+
+
+
+<p class="help">Circle, diamond and some polygon shapes have less room for text. Use shorter text or fewer offers for those shapes.</p></details>
+
+
+
+<details open><summary>Individual element colours</summary>
+
+
+
+<label>Choose element<select id="styleTarget">
+
+
+
+<option value="header-card">Green header background</option><option value="brand-lockup">Company logo and text group</option><option value="brand-name">Company name box</option><option value="brand-sub">Company subtitle box</option><option value="brand-tagline">Real estate tagline box</option><option value="slogan">Top-right slogan box</option><option value="middle-card">Middle white section</option><option value="footer-band">Footer card / background</option><option value="house-photo">House image frame</option><option value="model-photo">Model image</option><option value="flyer">Whole flyer background</option><option value="brand-name">Company name</option><option value="brand-sub">Company subtitle</option><option value="slogan">Top slogan</option><option value="question">Top question</option><option value="headline">Main headline (both lines)</option><option value="support">Supporting message</option><option value="location">Location text and icon</option><option value="offer">All offer cards (background)</option><option value="offer-1">Offer card 1 only</option><option value="offer-2">Offer card 2 only</option><option value="offer-3">Offer card 3 only</option><option value="offer-4">Offer card 4 only</option><option value="offer-5">Offer card 5 only</option><option value="offer-6">Offer card 6 only</option><option value="offer-7">Offer card 7 only</option><option value="offer-8">Offer card 8 only</option><option value="offer-text">Offer card text</option><option value="offer-price">Offer prices</option><option value="offer-icon">Offer/location icons</option><option value="slogan-ribbon-line">Special offer ribbon</option><option value="trust-row">Trust icons and labels</option><option value="office-address">Office address</option><option value="footer-band">Footer background</option><option value="contact-item">Phone/email text</option><option value="footer-slogan">Footer slogan</option><option value="brand-icon">Logo holder</option><option value="headline-block">Entire middle headline group</option><option value="offers-container">Offer cards area</option><option value="trust-row">Trust / benefits row</option></select></label>
+
+
+
+<div class="grid2"><label>Text / icon colour<input type="color" id="itemTextColor" value="#14231b"></label><label>Background / fill colour<input type="color" id="itemBgColor" value="#ffffff"></label><label>Border colour<input type="color" id="itemBorderColor" value="#f4c542"></label><label>Font size scale (max 400%)<input type="range" id="itemFontScale" min="60" max="400" value="100"><span id="fontScaleVal">100%</span></label></div>
+
+
+
+<div class="grid2"><label>Move left / right (X)<input id="moveX" type="range" min="-300" max="300" value="0"><span id="moveXVal">0 px</span></label><label>Move up / down (Y)<input id="moveY" type="range" min="-300" max="300" value="0"><span id="moveYVal">0 px</span></label></div><label>Resize selected item<input id="itemSize" type="range" min="40" max="220" value="100"><span id="itemSizeVal">100%</span></label><div class="grid2"><button class="small-btn" id="moveUp">Move up</button><button class="small-btn" id="moveDown">Move down</button><button class="small-btn" id="moveLeft">Move left</button><button class="small-btn" id="moveRight">Move right</button></div><button class="small-btn" id="resetPosition">Reset position and size</button><label>Selected item shape<select id="itemShape"><option value="keep">Keep current shape</option><option value="rectangle">Rectangle</option><option value="rounded">Rounded rectangle</option><option value="circle">Circle</option><option value="parallelogram">Parallelogram</option><option value="pill">Pill</option><option value="hexagon">Hexagon</option><option value="diamond">Diamond</option></select></label><button class="small-btn" id="applyStyle">Apply to selected element</button>
+
+
+
+<p class="help">The colours are independent: choose a text/icon colour and a fill colour, then apply them to the selected part.</p></details>
+
+
+
+<details><summary>General flyer colours</summary><div class="grid2"><label>Main green<input type="color" id="mainGreen" value="#064b2c"></label><label>Gold accent<input type="color" id="mainGold" value="#f4c542"></label><label>Page background<input type="color" id="pageBg" value="#fffdf6"></label><label>General text<input type="color" id="generalText" value="#14231b"></label></div><button class="small-btn" id="applyGeneral">Apply general colours</button></details>
+
+
+
+<details><summary>Upload photos (optional)</summary><label>Company logo<input type="file" id="logoUpload" accept="image/*"></label><button class="small-btn" data-clear-img="logoPhoto">Clear logo</button><label>House photo<input type="file" id="houseUpload" accept="image/*"></label><button class="small-btn" data-clear-img="housePhoto">Clear house photo</button><label>Background behind model<input type="file" id="bgUpload" accept="image/*"></label><button class="small-btn" data-clear-img="bgPhoto">Clear background photo</button><label>Model photo<input type="file" id="modelUpload" accept="image/*"></label><button class="small-btn" data-clear-img="modelPhoto">Clear model photo</button></details>
+
+
+
+<details open><summary>Replace any flyer image</summary>
+
+
+
+<label>Image area to replace<select id="replaceImageTarget"><option value="housePhoto">House photo</option><option value="bgPhoto">Background behind model</option><option value="modelPhoto">Model photo</option><option value="logoPhoto">Company logo</option></select></label>
+
+
+
+<label>Upload replacement image<input type="file" id="replaceImageUpload" accept="image/*"></label>
+
+
+
+<p class="help">Choose an image area, then upload a new picture to replace the current one. Your replacement is saved in this browser.</p>
+
+
+
+</details>
+
+
+
+<details open><summary>Templates, layers & export</summary>
+<label>Design template<select id="designTemplate"><option value="classic">Classic Green & Gold</option><option value="premium">Premium Black & Gold</option><option value="blue">Modern Royal Blue</option><option value="clean">Clean White</option></select></label>
+<p class="help">Templates change the overall colour direction while keeping your flyer content editable.</p>
+<div class="grid2"><label>Export format<select id="exportPreset"><option value="story">Instagram / WhatsApp Story · 1080 × 1920</option><option value="portrait">Portrait Flyer · 1080 × 1350</option><option value="square">Square Post · 1080 × 1080</option><option value="landscape">Landscape Post · 1200 × 628</option></select></label><label>Export quality<select id="exportQuality"><option value="2">Standard</option><option value="3" selected>High</option><option value="4">Ultra</option></select></label></div>
+<hr style="border:0;border-top:1px solid #e2eae3;margin:14px 0">
+<strong style="font-size:12px;color:#145a36">Add an editable layer</strong>
+<label>New text layer<input id="newLayerText" placeholder="Type a new message or callout"></label><button class="small-btn" id="addTextLayer" type="button">＋ Add text to flyer</button>
+<label>New image layer<input type="file" id="newLayerImage" accept="image/*"></label>
+<label>Layer to edit<select id="layerSelect"><option value="">No extra layer selected</option></select></label><label>Edit selected text layer<input id="editLayerText" placeholder="Select a text layer to edit"></label><label>Text layer colour<input type="color" id="layerTextColor" value="#064b2c"></label><button class="small-btn" id="applyLayerText" type="button">Apply text and colour</button>
+<div class="grid2"><label>Layer size<input type="range" id="layerSize" min="5" max="100" value="30"><span id="layerSizeValue">30%</span></label><label>Layer opacity<input type="range" id="layerOpacity" min="10" max="100" value="100"><span id="layerOpacityValue">100%</span></label></div>
+<button class="small-btn" id="deleteLayer" type="button">Delete selected layer</button>
+<hr style="border:0;border-top:1px solid #e2eae3;margin:14px 0">
+<strong style="font-size:12px;color:#145a36">Local background colour remover</strong>
+<p class="help">Select an image layer, choose the background colour, then remove matching pixels. Best for plain studio or green-screen backgrounds.</p>
+<label>Background colour<input type="color" id="keyColor" value="#ffffff"></label>
+<label>Colour tolerance<input type="range" id="keyTolerance" min="5" max="150" value="45"><span id="keyToleranceValue">45</span></label>
+<button class="small-btn" id="removeBgLayer" type="button">Remove matching background colour</button>
+<p class="help">This colour-key tool is not AI segmentation. Fine hair, shadows and similar foreground colours may be affected. This changes the selected layer image. Keep a copy of your original image before processing.</p>
+</details>
+
+</aside>
+
+
+<section class="preview-area"><div class="preview-heading"><div><span class="eyebrow">LIVE PREVIEW</span><h2>Your flyer</h2></div><span class="size-pill">9:16 · PNG export</span></div>
+
+
+
+<div class="flyer-wrap"><article id="flyer" class="flyer offers-4" data-shape="rounded">
+
+
+
+<div class="header-section" data-section="header" aria-label="Green header section"></div><div class="middle-section" data-section="middle" aria-label="Middle white section"></div>
+
+
+
+<div class="top-ribbon"></div>
+
+
+
+<div class="brand-lockup"><div class="brand-icon" id="brandIcon"><span id="logoFallback" data-output="logoText" contenteditable="plaintext-only" role="textbox" aria-label="Edit logo placeholder text" spellcheck="false" title="Click to edit logo text">PH</span><img id="logoPhoto" alt="Company logo" style="display:none"></div><div><div class="brand-name" data-output="company">PEACEFUL HOME</div><div class="brand-sub" data-output="subtitle">MULTICONCEPT INTERNATIONAL LTD.</div><small>REAL ESTATE LTD.</small></div></div>
+
+
+
+<div class="slogan-container"><div class="slogan" data-output="slogan" contenteditable="plaintext-only" role="textbox" aria-label="Edit top flyer slogan" spellcheck="true" title="Click to edit the slogan">Invest in Land. Secure Your Future.</div></div>
+
+
+
+<div class="house-photo"><img id="housePhoto" src="../assets/house-crop.jpg" data-default-src="../assets/house-crop.jpg" alt="House photo"></div>
+
+
+
+<div class="slogan-ribbon-line" data-output="sloganRibbon">★ SPECIAL OFFER ★</div>
+
+
+
+<div class="headline-block"><div class="question" data-output="question">Are you an investor?</div><div class="headline" data-output="headline">EARN MORE</div><div class="headline second" data-output="headline2">WITH US</div><div class="support" data-output="support">Own Your Dream Land Today</div><div class="location"><span class="icon-mark">📍</span> <span data-output="location">Delta & Anambra State</span></div></div>
+
+
+
+<div class="bg-behind-girl"><img id="bgPhoto" src="../assets/plamtree.jpg" data-default-src="../assets/plamtree.jpg" alt="Background behind model"></div><img id="modelPhoto" class="model-photo" src="../assets/transparent-cutout.png" data-default-src="../assets/transparent-cutout.png" alt="Model photo">
+
+
+
+<div class="offers" id="offersContainer"></div>
+
+
+
+<div class="trust-row"><span><span class="icon-mark">✓</span> Secure Title</span><span><span class="icon-mark">✓</span> Verified Land</span><span><span class="icon-mark">◆</span> Prime Location</span><span><span class="icon-mark">↗</span> High Return</span></div>
+
+
+
+<div class="office-address" data-output="address">Sommy Pat, Cymai Memory Plaza, No. 1 Okobri Crescent, off Akwakor Road, Asaba, Delta State.</div>
+
+
+
+<div class="footer-band"><div class="contact-item"><span class="icon-mark">☏</span> <strong data-output="phone">+234 812 891 5826</strong></div><div class="contact-item"><span class="icon-mark">✉</span> <strong data-output="email">peacefulhomemulticonceptintl@gmail.com</strong></div><div class="footer-slogan" data-output="footerSlogan">Your Dream Home, Our Priority</div></div>
+
+
+
+</article></div><p id="status" class="export-note" role="status" aria-live="polite">Edit a field to update the flyer. PNG export captures the current design.</p></section>
+
+
+
+</main>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+
+/* ===== Flyer Studio Pro: templates, custom layers, colour-key and export presets ===== */
+(()=>{
+ const $=id=>document.getElementById(id), root=$('flyer');
+ if(!root)return;
+ const layerStoreKey='peacefulHomeFlyerStudio.layers.v1';
+ const templates={
+  classic:{green:'#064b2c',gold:'#f4c542',paper:'#fffdf6',text:'#14231b'},
+  premium:{green:'#171717',gold:'#d9ad45',paper:'#fffaf0',text:'#211d16'},
+  blue:{green:'#123d83',gold:'#f2c94c',paper:'#f5f8ff',text:'#14233d'},
+  clean:{green:'#ffffff',gold:'#16734a',paper:'#ffffff',text:'#1e3028'}
+ };
+ const sizes={story:{w:1080,h:1920,label:'Story'},portrait:{w:1080,h:1350,label:'Portrait'},square:{w:1080,h:1080,label:'Square'},landscape:{w:1200,h:628,label:'Landscape'}};
+ let layers=[], selectedLayer='', drag=null;
+ const safeStatus=msg=>{const el=$('status');if(el){el.classList.remove('status-error');el.textContent=msg;}};
+ function saveLayers(){try{localStorage.setItem(layerStoreKey,JSON.stringify(layers.map(({id,type,text,src,x,y,size,opacity})=>({id,type,text,src,x,y,size,opacity}))));}catch(e){safeStatus('Layer could not be saved. The image may be too large for browser storage.');}}
+ function selectLayer(id){selectedLayer=id;document.querySelectorAll('.user-layer').forEach(el=>el.classList.toggle('selected',el.dataset.layerId===id));$('layerSelect').value=id||'';const item=layers.find(x=>x.id===id);if(item){$('editLayerText').value=item.type==='text'?item.text:'';$('editLayerText').disabled=item.type!=='text';$('layerTextColor').value=item.color||'#064b2c';$('layerSize').value=item.size;$('layerSizeValue').textContent=item.size+'%';$('layerOpacity').value=item.opacity;$('layerOpacityValue').textContent=item.opacity+'%';}}
+ function renderLayer(item){let el=root.querySelector('[data-layer-id="'+CSS.escape(item.id)+'"]');if(!el){el=document.createElement(item.type==='image'?'img':'div');el.className='user-layer '+(item.type==='image'?'image-layer':'text-layer');el.dataset.layerId=item.id;el.setAttribute('draggable','false');root.appendChild(el);}
+  if(item.type==='image'){el.src=item.src;el.alt='Added flyer image';el.style.width=item.size+'%';el.style.height='auto';}else{el.textContent=item.text;el.style.width=item.size+'%';el.style.color=item.color||'#064b2c';}
+  el.style.left=item.x+'%';el.style.top=item.y+'%';el.style.opacity=String(item.opacity/100);el.addEventListener('pointerdown',startDrag);el.addEventListener('click',e=>{e.stopPropagation();selectLayer(item.id);});return el;
+ }
+ function renderAll(){root.querySelectorAll('.user-layer').forEach(el=>el.remove());$('layerSelect').innerHTML='<option value="">No extra layer selected</option>';layers.forEach(item=>{renderLayer(item);const opt=document.createElement('option');opt.value=item.id;opt.textContent=(item.type==='image'?'Image layer ':'Text layer ')+item.id.slice(-4);$('layerSelect').appendChild(opt);});if(layers.some(x=>x.id===selectedLayer))selectLayer(selectedLayer);else selectLayer('');}
+ function addLayer(type,data){const item={id:'layer-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),type,x:50,y:50,size:type==='image'?35:45,opacity:100,...data};layers.push(item);renderAll();selectLayer(item.id);saveLayers();safeStatus('New '+type+' layer added. Drag it on the flyer to position it.');}
+ function startDrag(e){if(e.button!==undefined&&e.button!==0)return;e.preventDefault();e.stopPropagation();const el=e.currentTarget,item=layers.find(x=>x.id===el.dataset.layerId);if(!item)return;selectLayer(item.id);const rect=root.getBoundingClientRect();drag={id:item.id,startX:e.clientX,startY:e.clientY,x:item.x,y:item.y,rect};el.setPointerCapture?.(e.pointerId);}
+ root.addEventListener('pointermove',e=>{if(!drag)return;const item=layers.find(x=>x.id===drag.id);if(!item)return;item.x=Math.max(3,Math.min(97,drag.x+(e.clientX-drag.startX)/drag.rect.width*100));item.y=Math.max(3,Math.min(97,drag.y+(e.clientY-drag.startY)/drag.rect.height*100));const el=root.querySelector('[data-layer-id="'+CSS.escape(item.id)+'"]');if(el){el.style.left=item.x+'%';el.style.top=item.y+'%';}});
+ root.addEventListener('pointerup',()=>{if(drag){drag=null;saveLayers();safeStatus('Layer position saved.');}});root.addEventListener('pointercancel',()=>{drag=null;});
+ $('addTextLayer').addEventListener('click',()=>{const value=$('newLayerText').value.trim();if(!value){safeStatus('Type the text you want to add first.');return;}addLayer('text',{text:value});$('newLayerText').value='';});
+ $('newLayerImage').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){safeStatus('Choose a valid image file.');return;}const reader=new FileReader();reader.onload=()=>addLayer('image',{src:reader.result});reader.onerror=()=>safeStatus('Could not read that image file.');reader.readAsDataURL(file);e.target.value='';});
+ $('layerSelect').addEventListener('change',e=>selectLayer(e.target.value));
+ $('applyLayerText').addEventListener('click',()=>{const item=layers.find(x=>x.id===selectedLayer&&x.type==='text');if(!item){safeStatus('Select a text layer first.');return;}item.text=$('editLayerText').value;item.color=$('layerTextColor').value;renderLayer(item);selectLayer(item.id);saveLayers();safeStatus('Text layer updated.');});
+ $('layerSize').addEventListener('input',e=>{const item=layers.find(x=>x.id===selectedLayer);if(!item)return;item.size=Number(e.target.value);$('layerSizeValue').textContent=item.size+'%';renderLayer(item);selectLayer(item.id);saveLayers();});
+ $('layerOpacity').addEventListener('input',e=>{const item=layers.find(x=>x.id===selectedLayer);if(!item)return;item.opacity=Number(e.target.value);$('layerOpacityValue').textContent=item.opacity+'%';renderLayer(item);selectLayer(item.id);saveLayers();});
+ $('deleteLayer').addEventListener('click',()=>{if(!selectedLayer){safeStatus('Select an added layer first.');return;}layers=layers.filter(x=>x.id!==selectedLayer);selectedLayer='';renderAll();saveLayers();safeStatus('Selected layer deleted.');});
+ $('designTemplate').addEventListener('change',e=>{const name=e.target.value,p=templates[name];root.dataset.template=name;root.style.setProperty('--green',p.green);root.style.setProperty('--gold',p.gold);root.style.setProperty('--paper',p.paper);root.style.setProperty('--text-color',p.text);root.style.setProperty('--icon-color',p.green);root.style.background=p.paper;root.style.color=p.text;root.querySelectorAll('.headline').forEach(el=>el.style.color=p.green);root.querySelectorAll('.offer-main strong').forEach(el=>el.style.color=p.green);saveTemplate(name);safeStatus('Template applied. Your text, images and offer details remain in place.');});
+ function saveTemplate(name){try{localStorage.setItem('peacefulHomeFlyerStudio.template',name);}catch(e){}}
+ const rememberedTemplate=(()=>{try{return localStorage.getItem('peacefulHomeFlyerStudio.template')||'classic';}catch(e){return'classic';}})();$('designTemplate').value=templates[rememberedTemplate]?rememberedTemplate:'classic';$('designTemplate').dispatchEvent(new Event('change'));
+ $('keyTolerance').addEventListener('input',e=>$('keyToleranceValue').textContent=e.target.value);
+ $('removeBgLayer').addEventListener('click',()=>{const item=layers.find(x=>x.id===selectedLayer&&x.type==='image');if(!item){safeStatus('Select an added image layer first.');return;}const img=new Image();img.onload=()=>{try{const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;ctx.drawImage(img,0,0);const frame=ctx.getImageData(0,0,canvas.width,canvas.height),d=frame.data;const hex=$('keyColor').value.slice(1),key=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)),tol=Number($('keyTolerance').value);for(let i=0;i<d.length;i+=4){const dist=Math.sqrt((d[i]-key[0])**2+(d[i+1]-key[1])**2+(d[i+2]-key[2])**2);if(dist<=tol)d[i+3]=0;else if(dist<tol*1.35)d[i+3]=Math.round(d[i+3]*(dist-tol)/(tol*.35));}ctx.putImageData(frame,0,0);item.src=canvas.toDataURL('image/png');renderLayer(item);saveLayers();safeStatus('Matching background colour made transparent. Review edges and adjust tolerance if needed.');}catch(err){safeStatus('Could not process this image. It may be too large for browser memory.');}};img.onerror=()=>safeStatus('Could not load the selected image.');img.src=item.src;});
+ $('exportPreset').addEventListener('change',()=>{const preset=sizes[$('exportPreset').value];root.style.aspectRatio=preset.w+'/'+preset.h;const pill=document.querySelector('.size-pill');if(pill)pill.textContent=preset.w+' × '+preset.h+' · PNG export';safeStatus('Export size set to '+preset.label+'. The preview proportions have been updated.');});
+ // Intercept export so output dimensions are exact for the selected preset.
+ async function waitForExportImages(){
+  const images=[...root.querySelectorAll('img')].filter(image=>image.getAttribute('src')&&getComputedStyle(image).display!=='none');
+  await Promise.all(images.map(async image=>{
+   if(typeof image.decode==='function')await image.decode();
+   else if(!image.complete)await new Promise((resolve,reject)=>{image.addEventListener('load',resolve,{once:true});image.addEventListener('error',()=>reject(new Error('A flyer image could not be loaded.')), {once:true});});
+   if(!image.naturalWidth||!image.naturalHeight)throw new Error('A flyer image could not be decoded. Please re-upload it and try again.');
+  }));
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+ }
+ const download=$('downloadBtn');download.addEventListener('click',async e=>{
+  e.preventDefault();e.stopImmediatePropagation();
+  const preset=sizes[$('exportPreset').value]||sizes.story,quality=Number($('exportQuality').value)||3;
+  const previousWidth=root.style.width,previousAspect=root.style.aspectRatio;
+  try{
+   if(!window.html2canvas)throw new Error('PNG library did not load. Check your internet connection.');
+   download.disabled=true;download.textContent='Generating…';
+   root.style.width='510px';root.style.aspectRatio=preset.w+'/'+preset.h;
+   await waitForExportImages();
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   const rect=root.getBoundingClientRect(),outputWidth=Math.round(preset.w*quality/3),outputHeight=Math.round(preset.h*quality/3);
+   const canvas=await html2canvas(root,{scale:outputWidth/rect.width,useCORS:true,backgroundColor:null,logging:false,imageTimeout:30000});
+   let output=canvas;
+   if(canvas.width!==outputWidth||canvas.height!==outputHeight){
+    output=document.createElement('canvas');output.width=outputWidth;output.height=outputHeight;
+    const ctx=output.getContext('2d');if(!ctx)throw new Error('Could not prepare the PNG canvas.');
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(canvas,0,0,outputWidth,outputHeight);
+   }
+   const blob=await new Promise((resolve,reject)=>output.toBlob(file=>file?resolve(file):reject(new Error('Could not create PNG')),'image/png'));
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='peaceful-home-flyer-'+preset.label.toLowerCase()+'.png';a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),15000);
+   $('status').classList.remove('status-error');$('status').textContent='PNG exported at '+output.width+' × '+output.height+' pixels.';
+  }catch(err){
+   $('status').textContent=err instanceof Error?err.message:'Could not export the flyer PNG.';
+   $('status').classList.add('status-error');
+  }finally{
+   root.style.width=previousWidth;root.style.aspectRatio=previousAspect;
+   download.disabled=false;download.textContent='Download flyer PNG';
+  }
+ },true);
+ try{const saved=JSON.parse(localStorage.getItem(layerStoreKey)||'[]');if(Array.isArray(saved))layers=saved.filter(x=>x&&['text','image'].includes(x.type)&&typeof x.id==='string'&&typeof x.x==='number'&&typeof x.y==='number'&&typeof x.size==='number'&&typeof x.opacity==='number'&&(x.type==='text'?typeof x.text==='string':typeof x.src==='string'));renderAll();}catch(e){layers=[];renderAll();}
+})();
+
+</script>
+
+
+
+<script>
+
+
+
+const $=id=>document.getElementById(id), flyer=$('flyer'), offers=$('offersContainer');
+
+
+
+const defaults={company:'PEACEFUL HOME',subtitle:'MULTICONCEPT INTERNATIONAL LTD.',logoText:'PH',question:'Are you an investor?',headline:'EARN MORE',headline2:'WITH US',support:'Own Your Dream Land Today',location:'Delta & Anambra State',offerLocation:'UNIVERSITY ASABA / IBUSA ROAD',title:'Land Title: Deed of Assignment',phone:'+234 812 891 5826',email:'peacefulhomemulticonceptintl@gmail.com',address:'Sommy Pat, Cymai Memory Plaza, No. 1 Okobri Crescent, off Akwakor Road, Asaba, Delta State.',slogan:'Invest in Land. Secure Your Future.',sloganRibbon:'★ SPECIAL OFFER ★',footerSlogan:'Your Dream Home, Our Priority',price1:'₦20m',size1:'500 by 100ft',price2:'₦60m',size2:'1,000 by 200ft',price3:'₦40m',size3:'1,000 by 100ft',price4:'₦60m',size4:'2,000 by 200ft',price5:'₦25m',size5:'600 by 100ft',price6:'₦35m',size6:'800 by 100ft',price7:'₦45m',size7:'1,000 by 150ft',price8:'₦70m',size8:'2,000 by 200ft'};
+
+
+
+function val(key){const el=document.querySelector(`[data-field="${key}"]`);return el?el.value:(defaults[key]||'');}
+
+
+
+function makeOffers(){const n=Math.min(8,Math.max(1,Number($('offerCount').value)||4));offers.innerHTML='';for(let i=1;i<=n;i++){const card=document.createElement('div');card.className='offer';card.dataset.index=i;card.innerHTML=`<div class="offer-location"><span class="icon-mark">📍</span> <span data-offer-location></span></div><div class="offer-main"><span>For:</span><strong data-price></strong><small data-size></small></div><div class="offer-title" data-title></div>`;offers.appendChild(card)}updateOffers();}
+
+
+
+function updateOffers(){offers.querySelectorAll('.offer').forEach(card=>{const i=card.dataset.index;card.querySelector('[data-offer-location]').textContent=val('offerLocation');card.querySelector('[data-price]').textContent=val('price'+i);card.querySelector('[data-size]').textContent=val('size'+i);card.querySelector('[data-title]').textContent=val('title');});const n=offers.children.length;offers.style.gridTemplateColumns=n===1?'1fr':n<=4?'1fr 1fr':n<=6?'1fr 1fr 1fr':'1fr 1fr 1fr 1fr';offers.style.gridTemplateRows=`repeat(${Math.ceil(n/(n<=4?2:n<=6?3:4))},minmax(0,1fr))`;flyer.className='flyer offers-'+n;flyer.dataset.shape=$('cardShape').value;flyer.style.setProperty('--card-shape',$('roundness').value+'px');offers.style.gap=$('cardGap').value+'%';}
+
+
+
+function updateText(){document.querySelectorAll('[data-output]').forEach(el=>{const key=el.dataset.output;el.textContent=val(key);});updateOffers();}
+
+
+
+document.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('input',updateText));
+
+
+
+function bindPreviewEditor(key,selector){const input=document.querySelector(`[data-field="${key}"]`),preview=flyer.querySelector(selector);preview.addEventListener('input',()=>{input.value=preview.textContent;scheduleSave();});preview.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});preview.addEventListener('blur',()=>{input.value=preview.textContent.trim();updateText();scheduleSave();});}
+
+bindPreviewEditor('slogan','.slogan');
+
+bindPreviewEditor('logoText','#logoFallback');
+
+
+
+function applyLogoHolderSettings(){const holder=$('brandIcon'),shape=$('logoShape').value;holder.style.width=$('logoSize').value+'%';holder.style.backgroundColor=$('logoBg').value;holder.style.borderColor=$('logoBorder').value;holder.style.borderRadius=shape==='circle'?'50%':shape==='rounded'?'18%':shape==='pill'?'999px':'0';holder.style.clipPath=shape==='hexagon'?'polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)':shape==='parallelogram'?'polygon(12% 0,100% 0,88% 100%,0 100%)':shape==='diamond'?'polygon(50% 0,100% 50%,50% 100%,0 50%)':'none';$('logoSizeVal').textContent=$('logoSize').value+'%';}
+
+['logoShape','logoBg','logoBorder','logoSize'].forEach(id=>{const control=$(id);control.addEventListener('input',applyLogoHolderSettings);control.addEventListener('change',applyLogoHolderSettings);});
+
+
+
+$('offerCount').addEventListener('change',()=>{makeOffers();buildOfferFields();});
+
+
+
+function buildOfferFields(){const host=$('offerFields');host.innerHTML='<details open><summary>Offer card details (up to 8)</summary><div class="grid2">'+Array.from({length:8},(_,i)=>`<label class="offer-input" data-offer-input="${i+1}">Offer ${i+1} price<input data-field="price${i+1}" value="${defaults['price'+(i+1)]}"></label><label class="offer-input" data-offer-input="${i+1}">Offer ${i+1} size<input data-field="size${i+1}" value="${defaults['size'+(i+1)]}"></label>`).join('')+'</div></details>';host.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('input',updateText));syncOfferFields();}
+
+
+
+function syncOfferFields(){document.querySelectorAll('[data-offer-input]').forEach(el=>el.classList.toggle('hidden',Number(el.dataset.offerInput)>Number($('offerCount').value)));}
+
+
+
+$('offerCount').addEventListener('change',syncOfferFields);
+
+
+
+$('cardShape').addEventListener('change',updateOffers);
+
+
+
+$('roundness').addEventListener('input',()=>{$('roundnessVal').textContent=$('roundness').value+' px';updateOffers()});
+
+
+
+$('cardGap').addEventListener('input',()=>{$('cardGapVal').textContent=$('cardGap').value+'%';updateOffers()});
+
+
+
+$('itemFontScale').addEventListener('input',()=>$('fontScaleVal').textContent=$('itemFontScale').value+'%');
+
+
+
+const styles={};
+
+
+
+const targetSelectors={'header-card':'.header-section','middle-card':'.middle-section','brand-lockup':'.brand-lockup','brand-tagline':'.brand-lockup small','headline-block':'.headline-block','offers-container':'.offers','house-photo':'.house-photo','bg-behind-girl':'.bg-behind-girl','model-photo':'#modelPhoto','flyer':'#flyer','brand-name':'.brand-name','brand-sub':'.brand-sub','slogan':'.slogan','question':'.question','headline':'.headline','support':'.support','location':'.location','offer':'.offer','offer-1':'.offer[data-index="1"]','offer-2':'.offer[data-index="2"]','offer-3':'.offer[data-index="3"]','offer-4':'.offer[data-index="4"]','offer-5':'.offer[data-index="5"]','offer-6':'.offer[data-index="6"]','offer-7':'.offer[data-index="7"]','offer-8':'.offer[data-index="8"]','offer-text':'.offer','offer-price':'.offer-main strong','offer-icon':'.icon-mark','slogan-ribbon-line':'.slogan-ribbon-line','trust-row':'.trust-row','office-address':'.office-address','footer-band':'.footer-band','contact-item':'.contact-item','footer-slogan':'.footer-slogan','brand-icon':'.brand-icon'};
+
+
+
+const storageKey='peaceful-home-flyer-draft-v1';
+
+
+
+let saveTimer;
+
+
+
+let generalApplied=false;
+
+
+
+const layoutState={};
+
+let editHistory=[];
+
+let editHistoryIndex=-1;
+
+
+
+function updateHistoryButtons(){$('undoBtn').disabled=editHistoryIndex<=0;$('redoBtn').disabled=editHistoryIndex<0||editHistoryIndex>=editHistory.length-1;}
+
+
+
+function captureEditorState(){const values={};document.querySelectorAll('#editorPanel [data-field],#editorPanel input:not([type=file]),#editorPanel select').forEach(el=>{const key=el.dataset.field||el.id;if(key)values[key]=el.value;});const images={};flyer.querySelectorAll('img[id]').forEach(img=>{images[img.id]=img.getAttribute('src')||'';});return {values,images,styles:JSON.parse(JSON.stringify(styles)),generalApplied,layoutState:JSON.parse(JSON.stringify(layoutState))};}
+
+
+
+function historyStatesEqual(a,b){const sameMap=(left,right)=>{const keys=Object.keys(left);return keys.length===Object.keys(right).length&&keys.every(key=>left[key]===right[key]);};return sameMap(a.values,b.values)&&sameMap(a.images,b.images)&&JSON.stringify(a.styles)===JSON.stringify(b.styles)&&a.generalApplied===b.generalApplied&&JSON.stringify(a.layoutState)===JSON.stringify(b.layoutState);}
+
+
+
+function recordHistoryState(){const snapshot=captureEditorState();if(editHistoryIndex>=0&&historyStatesEqual(snapshot,editHistory[editHistoryIndex]))return;editHistory.splice(editHistoryIndex+1);editHistory.push(snapshot);if(editHistory.length>30)editHistory.shift();editHistoryIndex=editHistory.length-1;updateHistoryButtons();}
+
+
+
+function restoreHistoryState(snapshot){clearTimeout(saveTimer);$('offerCount').value=snapshot.values.offerCount||'4';buildOfferFields();document.querySelectorAll('#editorPanel [data-field],#editorPanel input:not([type=file]),#editorPanel select').forEach(el=>{const key=el.dataset.field||el.id;if(key&&Object.prototype.hasOwnProperty.call(snapshot.values,key))el.value=snapshot.values[key];});flyer.querySelectorAll('[style]').forEach(node=>node.removeAttribute('style'));Object.keys(styles).forEach(key=>delete styles[key]);Object.assign(styles,JSON.parse(JSON.stringify(snapshot.styles)));Object.keys(layoutState).forEach(key=>delete layoutState[key]);Object.assign(layoutState,JSON.parse(JSON.stringify(snapshot.layoutState)));generalApplied=snapshot.generalApplied;flyer.querySelectorAll('img[id]').forEach(img=>{const src=snapshot.images[img.id];if(src){img.src=src;img.style.display='block';}else{img.removeAttribute('src');img.style.display='none';}});$('logoFallback').style.display=$('logoPhoto').getAttribute('src')?'none':'';makeOffers();syncOfferFields();updateText();if(generalApplied)applyGeneralStyles(false);Object.entries(styles).forEach(([key,style])=>applyStyleValues(key,style));Object.keys(layoutState).forEach(applyLayout);applyLogoHolderSettings();updateLayoutControls();updateHistoryButtons();persistDraft(false);}
+
+
+
+function initializeHistory(){editHistory=[captureEditorState()];editHistoryIndex=0;updateHistoryButtons();}
+
+
+
+function undoEdit(){if(editHistoryIndex<=0)return;editHistoryIndex-=1;restoreHistoryState(editHistory[editHistoryIndex]);}
+
+
+
+function redoEdit(){if(editHistoryIndex>=editHistory.length-1)return;editHistoryIndex+=1;restoreHistoryState(editHistory[editHistoryIndex]);}
+
+
+
+$('undoBtn').addEventListener('click',undoEdit);
+
+$('redoBtn').addEventListener('click',redoEdit);
+
+
+
+function layoutKey(key){return key;}
+
+
+
+function selectedNodes(key){if(key==='flyer')return [flyer];const sel=targetSelectors[key];return sel?[...flyer.querySelectorAll(sel)]:[];}
+
+
+
+function applyLayout(key){const nodes=selectedNodes(key),v=layoutState[key]||{x:0,y:0,size:100};nodes.forEach(n=>{n.style.transform=`translate(${v.x}px, ${v.y}px) scale(${v.size/100})`;n.style.transformOrigin='center center';});}
+
+
+
+function updateLayoutControls(){const key=$('styleTarget').value,v=layoutState[key]||{x:0,y:0,size:100};$('moveX').value=v.x;$('moveY').value=v.y;$('itemSize').value=v.size;$('moveXVal').textContent=v.x+' px';$('moveYVal').textContent=v.y+' px';$('itemSizeVal').textContent=v.size+'%';}
+
+
+
+function setLayoutFromControls(){const key=$('styleTarget').value;layoutState[key]={x:Number($('moveX').value),y:Number($('moveY').value),size:Number($('itemSize').value)};updateLayoutControls();applyLayout(key);scheduleSave();}
+
+
+
+function persistDraft(recordHistory=true){if(recordHistory)recordHistoryState();try{const values={};document.querySelectorAll('#editorPanel [data-field],#editorPanel input:not([type=file]),#editorPanel select').forEach(el=>{const key=el.dataset.field||el.id;if(key)values[key]=el.value;});const images={};flyer.querySelectorAll('img[id]').forEach(img=>{images[img.id]=img.getAttribute('src')||'';});localStorage.setItem(storageKey,JSON.stringify({values,images,styles,generalApplied,layoutState}));$('status').textContent='Edits saved locally in this browser.';}catch(error){$('status').textContent='Could not save locally. Try smaller images or clear this browser’s site data.';console.error('Could not save flyer draft locally:',error);}}
+
+
+
+function scheduleSave(){clearTimeout(saveTimer);recordHistoryState();saveTimer=setTimeout(()=>persistDraft(false),250);}
+
+
+
+function restoreDraft(){let raw;try{raw=localStorage.getItem(storageKey);}catch(error){$('status').textContent='Local browser storage is blocked; edits cannot be restored.';console.error('Could not read flyer draft from local storage:',error);return null;}if(!raw)return false;try{const draft=JSON.parse(raw);if(draft.values&&typeof draft.values==='object'){document.querySelectorAll('#editorPanel [data-field],#editorPanel input:not([type=file]),#editorPanel select').forEach(el=>{const key=el.dataset.field||el.id;if(key&&Object.prototype.hasOwnProperty.call(draft.values,key))el.value=draft.values[key];});}if(draft.images&&typeof draft.images==='object'){flyer.querySelectorAll('img[id]').forEach(img=>{if(!Object.prototype.hasOwnProperty.call(draft.images,img.id))return;const src=draft.images[img.id];if(typeof src==='string'&&src){img.src=src;img.style.display='block';}else{img.removeAttribute('src');img.style.display='none';}if(img.id==='logoPhoto')$('logoFallback').style.display=src?'none':'';});}if(draft.styles&&typeof draft.styles==='object'){Object.entries(draft.styles).forEach(([key,value])=>{if(targetSelectors[key]&&value&&typeof value==='object')styles[key]=value;});}if(draft.layoutState&&typeof draft.layoutState==='object')Object.assign(layoutState,draft.layoutState);generalApplied=draft.generalApplied===true;return true;}catch(error){$('status').textContent='The saved flyer draft could not be read. Reset the sample to start fresh.';console.error('Could not restore flyer draft:',error);return null;}}
+
+
+
+function scaleOfferText(card,scale){
+ if(!card)return;
+ card.querySelectorAll('.offer-location,.offer-main span,.offer-main strong,.offer-main small,.offer-title').forEach(node=>{
+  node.style.removeProperty('font-size');
+  const baseSize=parseFloat(getComputedStyle(node).fontSize);
+  if(Number.isFinite(baseSize))node.style.fontSize=`${baseSize*scale}px`;
+ });
+}
+
+
+function applyStyleValues(key,style){
+
+
+
+ const sel=targetSelectors[key];if(!sel)return;const {text,bg,border,scale,shape}=style;
+
+
+
+ let nodes=key==='flyer'?[flyer]:[...flyer.querySelectorAll(sel)];
+
+
+
+ if(key==='header-card'){
+
+
+
+   nodes.forEach(node=>{node.style.background=bg;node.style.border=`2px solid ${border}`;node.style.color=text;});
+
+
+
+   return;
+
+
+
+ }
+
+
+
+ if(key==='middle-card'){nodes=[flyer.querySelector('.middle-section')].filter(Boolean);nodes.forEach(n=>{n.style.backgroundColor=bg;n.style.borderColor=border;});return;}
+
+
+
+ if(key==='headline-block'){nodes=[flyer.querySelector('.headline-block')].filter(Boolean);nodes.forEach(n=>n.style.backgroundColor=bg);}
+
+
+
+ if(key==='offers-container') nodes=[...flyer.querySelectorAll('.offer')];
+
+
+
+ if(key.startsWith('offer-') && key!=='offer-text' && key!=='offer-price' && key!=='offer-icon') nodes=[...flyer.querySelectorAll(sel)];
+
+
+
+ const scalesOfferCards=key==='offer'||key==='offer-text'||key==='offers-container'||/^offer-[1-8]$/.test(key);
+ nodes.forEach(node=>{node.style.color=text;node.style.backgroundColor=bg;node.style.borderColor=border;if(!scalesOfferCards&&key!=='offer-price')node.style.fontSize=`${scale*100}%`;if(shape&&shape!=='keep'){node.style.borderRadius=shape==='rounded'?'12px':shape==='pill'?'999px':shape==='circle'?'50%':'0';node.style.clipPath=shape==='parallelogram'?'polygon(12% 0,100% 0,88% 100%,0 100%)':shape==='hexagon'?'polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)':shape==='diamond'?'polygon(50% 0,100% 50%,50% 100%,0 50%)':shape==='circle'?'circle(50% at 50% 50%)':'none';}});
+
+
+ if(scalesOfferCards)nodes.forEach(node=>scaleOfferText(node,scale));
+
+
+ if(key==='offer-price')nodes.forEach(node=>{node.style.removeProperty('font-size');const baseSize=parseFloat(getComputedStyle(node).fontSize);if(Number.isFinite(baseSize))node.style.fontSize=`${baseSize*scale}px`;});
+
+
+
+ if(['offer','offer-text'].includes(key))flyer.querySelectorAll('.offer').forEach(n=>{n.style.backgroundColor=bg;n.style.borderColor=border;n.style.color=text;});
+
+
+
+ if(key==='offer-price')flyer.querySelectorAll('.offer-main strong').forEach(n=>n.style.color=text);
+
+
+
+ if(key==='offer-icon')flyer.querySelectorAll('.icon-mark').forEach(n=>n.style.color=text);
+
+
+
+ if(key==='footer-band'){const n=flyer.querySelector('.footer-band');if(n){n.style.backgroundColor=bg;n.style.color=text;n.style.border=`2px solid ${border}`;}}
+
+
+
+ if(key==='house-photo'){const n=flyer.querySelector('.house-photo');if(n){n.style.backgroundColor=bg;n.style.border=`2px solid ${border}`;}}
+
+
+
+ if(key==='model-photo'){const n=$('modelPhoto');if(n)n.style.border=`2px solid ${border}`;}
+
+
+
+ if(key==='brand-icon'){const n=flyer.querySelector('.brand-icon');if(n){n.style.backgroundColor=bg;n.style.borderColor=border;}}
+
+
+
+ if(['brand-name','brand-sub','brand-tagline','slogan'].includes(key)){nodes.forEach(n=>{n.style.display='inline-block';n.style.width='fit-content';n.style.maxWidth='100%';n.style.padding='2px 5px';n.style.margin='2px 0';n.style.border=`1px solid ${border}`;n.style.borderRadius=shape==='keep'?'4px':shape==='rounded'?'10px':shape==='pill'?'999px':shape==='circle'?'50%':'0';n.style.backgroundColor=bg;n.style.color=text;n.style.fontSize=`${Math.max(0.6,scale)}em`;n.style.clipPath=shape==='parallelogram'?'polygon(10% 0,100% 0,90% 100%,0 100%)':shape==='hexagon'?'polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%)':shape==='diamond'?'polygon(50% 0,100% 50%,50% 100%,0 50%)':'none';});}
+
+
+
+}
+
+
+
+function applyItemStyle(){const key=$('styleTarget').value;styles[key]={text:$('itemTextColor').value,bg:$('itemBgColor').value,border:$('itemBorderColor').value,scale:Number($('itemFontScale').value)/100,shape:$('itemShape').value};if(key==='brand-icon'){$('logoBg').value=styles[key].bg;$('logoBorder').value=styles[key].border;if(styles[key].shape!=='keep')$('logoShape').value=styles[key].shape==='rectangle'?'square':styles[key].shape;}applyStyleValues(key,styles[key]);applyLayout(key);$('status').textContent='Applied individual styling to: '+$('styleTarget').selectedOptions[0].text+'.';persistDraft();}
+
+
+
+$('applyStyle').addEventListener('click',applyItemStyle);
+
+
+
+function applyGeneralStyles(showStatus=true){generalApplied=true;flyer.style.setProperty('--green',$('mainGreen').value);flyer.style.setProperty('--gold',$('mainGold').value);flyer.style.setProperty('--paper',$('pageBg').value);flyer.style.setProperty('--text-color',$('generalText').value);flyer.style.backgroundColor=$('pageBg').value;flyer.style.color=$('generalText').value;flyer.querySelectorAll('.offer-main strong,.location,.trust-row').forEach(n=>n.style.color=$('mainGreen').value);flyer.querySelector('.top-ribbon').style.backgroundColor=$('mainGold').value;if(showStatus)$('status').textContent='General flyer colours applied.';}
+
+
+
+$('applyGeneral').addEventListener('click',()=>{applyGeneralStyles();persistDraft();});
+
+
+
+function upload(inputId,imgId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{const img=$(imgId);img.src=reader.result;img.style.display='block';if(imgId==='logoPhoto')$('logoFallback').style.display='none';persistDraft();};reader.onerror=()=>{$('status').textContent='Could not read the selected image.';};reader.readAsDataURL(f);});}
+
+
+
+upload('logoUpload','logoPhoto');upload('houseUpload','housePhoto');upload('bgUpload','bgPhoto');upload('modelUpload','modelPhoto');
+
+
+
+
+
+
+
+$('replaceImageUpload').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const id=$('replaceImageTarget').value;const img=$(id);if(!img)return;const reader=new FileReader();reader.onload=()=>{img.src=reader.result;img.style.display='block';if(id==='logoPhoto')$('logoFallback').style.display='none';persistDraft();$('status').textContent='Replacement image applied and saved.';};reader.onerror=()=>{$('status').textContent='Could not read that image. Please try another file.';};reader.readAsDataURL(f);});
+
+
+
+$('styleTarget').addEventListener('change',()=>{const key=$('styleTarget').value;updateLayoutControls();const node=key==='flyer'?flyer:flyer.querySelector(targetSelectors[key]||'.offer');if(node){const cs=getComputedStyle(node);$('itemTextColor').value=toHex(cs.color)||'#14231b';$('itemBgColor').value=toHex(cs.backgroundColor)|| (key==='header-card'?'#064b2c':'#ffffff');$('itemBorderColor').value=toHex(cs.borderColor)||'#f4c542';}});
+
+
+
+['moveX','moveY','itemSize'].forEach(id=>$(id).addEventListener('input',setLayoutFromControls));
+
+
+
+$('moveUp').addEventListener('click',()=>{ $('moveY').value=Math.max(-300,Number($('moveY').value)-10);setLayoutFromControls();});
+
+
+
+$('moveDown').addEventListener('click',()=>{ $('moveY').value=Math.min(300,Number($('moveY').value)+10);setLayoutFromControls();});
+
+
+
+$('moveLeft').addEventListener('click',()=>{ $('moveX').value=Math.max(-300,Number($('moveX').value)-10);setLayoutFromControls();});
+
+
+
+$('moveRight').addEventListener('click',()=>{ $('moveX').value=Math.min(300,Number($('moveX').value)+10);setLayoutFromControls();});
+
+
+
+$('resetPosition').addEventListener('click',()=>{layoutState[$('styleTarget').value]={x:0,y:0,size:100};updateLayoutControls();applyLayout($('styleTarget').value);persistDraft();});
+
+
+
+// Drag elements directly on the flyer; select the matching item in the editor to adjust its size/position precisely.
+
+
+
+let dragState=null;
+
+
+
+flyer.addEventListener('pointerdown',e=>{if(e.target.closest('input,button,select,textarea,[contenteditable="plaintext-only"]'))return;const node=e.target.closest('.header-section,.middle-section,.brand-lockup,.slogan-container,.house-photo,.slogan-ribbon-line,.headline-block,.bg-behind-girl,.model-photo,.offers,.offer,.trust-row,.office-address,.footer-band,.brand-name,.brand-sub,.slogan,.brand-icon,.contact-item,.footer-slogan');if(!node)return;const keyMap=[['.header-section','header-card'],['.middle-section','middle-card'],['.brand-lockup','brand-lockup'],['.brand-name','brand-name'],['.brand-sub','brand-sub'],['.brand-icon','brand-icon'],['.slogan-container','slogan'],['.slogan','slogan'],['.house-photo','house-photo'],['.slogan-ribbon-line','slogan-ribbon-line'],['.headline-block','headline-block'],['.model-photo','model-photo'],['.bg-behind-girl','bg-behind-girl'],['.offers','offers-container'],['.offer','offer'],['.trust-row','trust-row'],['.office-address','office-address'],['.footer-band','footer-band'],['.contact-item','contact-item'],['.footer-slogan','footer-slogan']];const found=keyMap.find(([sel])=>node.matches(sel));if(!found)return;const key=node.matches('.offer')?'offer-'+node.dataset.index:found[1];if(!$('styleTarget').querySelector(`option[value="${key}"]`)){const opt=document.createElement('option');opt.value=key;opt.textContent='Dragged item: '+key;$('styleTarget').appendChild(opt);} $('styleTarget').value=key;updateLayoutControls();const v=layoutState[key]||{x:0,y:0,size:100};dragState={key,x:e.clientX,y:e.clientY,startX:v.x,startY:v.y};node.setPointerCapture?.(e.pointerId);node.style.cursor='grabbing';e.preventDefault();});
+
+
+
+flyer.addEventListener('pointermove',e=>{if(!dragState)return;const r=flyer.getBoundingClientRect(),dx=(e.clientX-dragState.x)*flyer.offsetWidth/r.width,dy=(e.clientY-dragState.y)*flyer.offsetHeight/r.height;layoutState[dragState.key]={...(layoutState[dragState.key]||{size:100}),x:Math.round(dragState.startX+dx),y:Math.round(dragState.startY+dy)};applyLayout(dragState.key);updateLayoutControls();});
+
+
+
+function endDrag(){if(dragState){dragState=null;persistDraft();$('status').textContent='Item moved. Position saved.';}}flyer.addEventListener('pointerup',endDrag);flyer.addEventListener('pointercancel',endDrag);
+
+
+
+function toHex(color){if(!color)return null;const m=color.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);return m?'#'+[m[1],m[2],m[3]].map(v=>Number(v).toString(16).padStart(2,'0')).join(''):(/^#[0-9a-f]{6}$/i.test(color)?color:null);}
+
+
+
+
+
+
+
+document.querySelectorAll('[data-clear-img]').forEach(btn=>btn.addEventListener('click',()=>{const img=$(btn.dataset.clearImg);img.removeAttribute('src');img.style.display='none';if(img.id==='logoPhoto')$('logoFallback').style.display='';persistDraft();}));
+
+
+
+$('downloadBtn').addEventListener('click',async()=>{const btn=$('downloadBtn');try{btn.disabled=true;btn.textContent='Generating…';$('status').textContent='Preparing PNG…';if(!window.html2canvas)throw new Error('PNG library did not load. Check your internet connection.');const c=await html2canvas(flyer,{scale:3,useCORS:true,backgroundColor:null,logging:false});const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Could not create PNG')),'image/png'));const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='peaceful-home-flyer.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);$('status').classList.remove('status-error');$('status').textContent=`PNG downloaded (${c.width} × ${c.height}px).`;}catch(e){$('status').textContent=e.message;$('status').classList.add('status-error');}finally{btn.disabled=false;btn.textContent='Download flyer PNG';}});
+
+
+
+$('copyBtn').addEventListener('click',async()=>{try{const c=await html2canvas(flyer,{scale:2,useCORS:true,backgroundColor:null});const blob=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('status').classList.remove('status-error');$('status').textContent='Flyer image copied to clipboard.';}catch(e){$('status').textContent='Copy was blocked by the browser. Use Download flyer PNG instead.';}});
+
+
+
+$('resetBtn').addEventListener('click',()=>{clearTimeout(saveTimer);let resetStatus='Sample flyer reset; the saved draft was cleared.';try{localStorage.removeItem(storageKey);}catch(error){resetStatus='Sample flyer reset, but the saved draft could not be cleared.';console.error('Could not clear the saved flyer draft:',error);}$('editorPanel').querySelectorAll('[data-field]').forEach(el=>el.value=defaults[el.dataset.field]||'');$('offerCount').value='4';$('cardShape').value='rounded';$('roundness').value=12;$('cardGap').value=2.5;$('mainGreen').value='#064b2c';$('mainGold').value='#f4c542';$('pageBg').value='#fffdf6';$('generalText').value='#14231b';$('styleTarget').value='flyer';$('itemTextColor').value='#14231b';$('itemBgColor').value='#ffffff';$('itemBorderColor').value='#f4c542';$('itemFontScale').value='100';$('fontScaleVal').textContent='100%';$('roundnessVal').textContent='12 px';$('cardGapVal').textContent='2.5%';$('editorPanel').querySelectorAll('input[type=file]').forEach(input=>input.value='');flyer.querySelectorAll('img[id]').forEach(img=>{const src=img.dataset.defaultSrc;if(src){img.src=src;img.style.display='block';}else{img.removeAttribute('src');img.style.display='none';}});$('logoFallback').style.display='';Object.keys(styles).forEach(key=>delete styles[key]);Object.keys(layoutState).forEach(key=>delete layoutState[key]);generalApplied=false;flyer.querySelectorAll('[style]').forEach(n=>n.removeAttribute('style'));$('logoPhoto').style.display='none';buildOfferFields();makeOffers();updateText();updateLayoutControls();$('status').textContent=resetStatus;initializeHistory();});
+
+
+
+$('resetBtn').addEventListener('click',()=>{$('logoShape').value='circle';$('logoBg').value='#0b7042';$('logoBorder').value='#f4c542';$('logoSize').value='19';applyLogoHolderSettings();recordHistoryState();});
+
+
+
+$('editorPanel').addEventListener('input',scheduleSave);
+
+
+
+$('editorPanel').addEventListener('change',scheduleSave);
+
+
+
+buildOfferFields();
+
+
+
+const draftRestored=restoreDraft();
+
+
+
+makeOffers();
+
+
+
+syncOfferFields();
+
+
+
+updateText();
+
+
+
+if(draftRestored===true){if(generalApplied)applyGeneralStyles(false);Object.entries(styles).forEach(([key,style])=>applyStyleValues(key,style));Object.keys(layoutState).forEach(applyLayout);updateLayoutControls();$('status').textContent='Your saved flyer was restored from this browser.';}else if(draftRestored===false)$('status').textContent='Edit a field to update the flyer. Changes save locally in this browser.';
+
+applyLogoHolderSettings();
+
+initializeHistory();
+
+
+
+</script>
+
+
+
+</body></html>

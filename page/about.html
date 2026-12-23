@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peaceful Homes Multiconcept Int'l Real Estate | Asaba, Delta State</title>
+    
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+    theme: {
+    extend: {
+    colors: {
+    emerald: {
+    850: '#064e3b',
+    900: '#022c22',
+    950: '#011c16'
+   },
+    gold: {
+    400: '#fbbf24',
+    500: '#f59e0b',
+    600: '#d97706',
+    700: '#b45309'
+    },
+    sand: '#fdfbf7',
+    slateDark: '#0f172a'
+    },
+    fontFamily: {
+    sans: ['Plus Jakarta Sans', 'sans-serif'],
+    serif: ['Playfair Display', 'serif']
+    }
+    }
+    }
+    }
+    </script>
+    
+    <style>
+        /* Custom scrollbar & visual glassmorphism effects */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #011c16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 4px;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glass-dark {
+            background: rgba(2, 44, 34, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(1, 28, 22, 0.82), rgba(2, 44, 34, 0.88)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="bg-sand text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-emerald-950/90 backdrop-blur-md border-b border-emerald-800/40 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+     <!-- Brand Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-gold-600 to-gold-400 flex items-center justify-center text-emerald-950 font-bold text-xl shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+            <i class="fa-solid font-bold fa-house-lock"></i>
+        </div>
+        <div>
+            <span class="block font-serif font-bold text-lg leading-tight tracking-wide text-white group-hover:text-gold-400 transition-colors">PEACEFUL HOMES</span>
+            <span class="block text-[10px] tracking-widest text-gold-400 font-semibold uppercase">Multiconcept Int'l</span>
+        </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-emerald-100">
+        <a href="../index001.html#header" class="hover:text-gold-400 transition-colors">Home</a>
+        <a href="#story" class="hover:text-gold-400 transition-colors">Our Story</a>
+        <a href="#pillars" class="hover:text-gold-400 transition-colors">Why Us</a>
+        <a href="#properties" class="hover:text-gold-400 transition-colors">Properties</a>
+        <a href="#verification-tool" class="hover:text-gold-400 transition-colors">Verification Checker</a>
+        <a href="#contact" class="hover:text-gold-400 transition-colors">Contact</a>
+    </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="#book-inspection" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-emerald-950 font-bold px-5 py-2.5 rounded-full text-sm shadow-md hover:shadow-gold-500/20 transition-all duration-300 transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>Book Inspection
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-white hover:text-gold-400 p-2 focus:outline-none" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-emerald-950 border-b border-emerald-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="../index001.html#header" class="mobile-link block py-2 text-emerald-100 hover:text-gold-400 font-medium">Home</a>
+            <a href="#story" class="mobile-link block py-2 text-emerald-100 hover:text-gold-400 font-medium">Our Story</a>
+            <a href="#pillars" class="mobile-link block py-2 text-emerald-100 hover:text-gold-400 font-medium">Why Us</a>
+            <a href="#properties" class="mobile-link block py-2 text-emerald-100 hover:text-gold-400 font-medium">Properties</a>
+            <a href="#verification-tool" class="mobile-link block py-2 text-emerald-100 hover:text-gold-400 font-medium">Verification Checker</a>
+            <a href="#contact" class="mobile-link block py-2 text-emerald-100 hover:text-gold-400 font-medium">Contact</a>
+            <a href="#book-inspection" class="mobile-link inline-block w-full text-center bg-gold-500 text-emerald-950 font-bold py-3 rounded-xl mt-2">Book Inspection</a>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-20">
+
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="hero-bg min-h-[90vh] flex items-center relative text-white py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-location-dot"></i> Asaba & Delta State Prime Real Estate
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        Building Peace Through <span class="text-gradient-gold">Secure Property</span> Ownership.
+                    </h1>
+                    
+                    <p class="text-emerald-100/90 text-lg sm:text-xl max-w-2xl font-light leading-relaxed">
+                        At Peaceful Homes Multiconcept Int'l Real Estate, our foundation is built on integrity, resilience, and an unwavering commitment to helping individuals and families find peace through 100% verified property titles in Asaba.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="./properties.html" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-emerald-950 font-bold px-8 py-4 rounded-xl text-base shadow-xl shadow-gold-600/20 transition-all transform hover:-translate-y-1">
+                            Explore Properties <i class="fa-solid fa-arrow-right-long ml-2"></i>
+                        </a>
+                        <a href="#story" class="bg-emerald-900/80 hover:bg-emerald-800 text-white font-semibold border border-emerald-700/60 px-8 py-4 rounded-xl text-base backdrop-blur-sm transition-all">
+                            Read Our Story
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="pt-10 grid grid-cols-3 gap-6 border-t border-emerald-800/60 max-w-xl">
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-gold-400 font-serif">100%</span>
+                            <span class="text-xs sm:text-sm text-emerald-200/80">Verified C of O Titles</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-gold-400 font-serif">500+</span>
+                            <span class="text-xs sm:text-sm text-emerald-200/80">Families Settled</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-gold-400 font-serif">0</span>
+                            <span class="text-xs sm:text-sm text-emerald-200/80">Land Demolition Risk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Card / Badge -->
+                <div class="lg:col-span-4 hidden lg:block">
+                    <div class="glass-dark border border-emerald-700/50 p-6 rounded-3xl shadow-2xl text-emerald-100 space-y-6 transform hover:rotate-1 transition-transform">
+                        <div class="flex items-center justify-between border-b border-emerald-800/60 pb-4">
+                            <span class="text-xs font-semibold text-gold-400 tracking-wider uppercase">Delta State Guarantee</span>
+                            <span class="bg-emerald-800 text-gold-300 text-[10px] font-bold px-2 py-1 rounded">Ministry Approved</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center text-gold-400 shrink-0">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Clean Title Ownership</h4>
+                                    <p class="text-xs text-emerald-200/70 mt-1">Every plot undergoes rigorous verification with the Ministry of Lands and Survey in Asaba.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center text-gold-400 shrink-0">
+                                    <i class="fa-solid fa-file-contract"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Zero Double-Allocation</h4>
+                                    <p class="text-xs text-emerald-200/70 mt-1">Guaranteed physical boundary surveys and unencumbered documentation.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-900/90 rounded-2xl p-4 border border-emerald-700/60 flex items-center justify-between">
+                            <div class="text-xs">
+                                <p class="text-emerald-300 font-medium">Planning to buy in Asaba?</p>
+                                <p class="text-white font-bold text-sm">Verify before you pay.</p>
+                            </div>
+                            <a href="#verification-tool" class="bg-gold-500 hover:bg-gold-600 text-emerald-950 text-xs font-bold px-3 py-2 rounded-lg">Check Now</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== INTERACTIVE BRAND STORY ==================== -->
+        <section id="story" class="py-20 px-4 sm:px-6 lg:px-8 bg-white relative">
+            <div class="max-w-7xl mx-auto">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-extrabold uppercase tracking-widest text-gold-600 mb-2">Our Foundation Story</h2>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Forged in Asaba: From Resilience to Peace</h3>
+                    <div class="w-16 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+                    <p class="text-slate-600 mt-4 text-base">Explore how a crisis in Delta State birthed a real estate firm dedicated to absolute transparency and peace of mind.</p>
+                </div>
+
+                <!-- Story Reader Tabs / Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Left: Interactive Timeline Navigation -->
+                    <div class="lg:col-span-4 flex flex-col justify-between bg-emerald-950 rounded-3xl p-6 text-white shadow-xl">
+                        <div>
+                            <h4 class="font-serif text-xl font-bold text-gold-400 mb-6 flex items-center gap-2">
+                                <i class="fa-solid fa-book-open text-base"></i> Story Chapters
+                            </h4>
+                            <div class="space-y-3" id="story-tab-buttons">
+                                <button onclick="switchStoryTab(0)" id="story-btn-0" class="story-tab-btn active w-full text-left p-4 rounded-2xl border transition-all duration-300 flex items-start gap-4 border-gold-500 bg-emerald-900/60">
+                                    <span class="w-7 h-7 rounded-full bg-gold-500 text-emerald-950 font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                                    <div>
+                                        <h5 class="font-bold text-sm text-white">The 2018 Flood Crisis</h5>
+                                        <p class="text-xs text-emerald-300 mt-1">Okpanam Hills & Land Deceit</p>
+                                    </div>
+                                </button>
+                                <button onclick="switchStoryTab(1)" id="story-btn-1" class="story-tab-btn w-full text-left p-4 rounded-2xl border border-emerald-800/80 bg-emerald-900/20 hover:bg-emerald-900/40 transition-all duration-300 flex items-start gap-4">
+                                    <span class="w-7 h-7 rounded-full bg-emerald-800 text-emerald-200 font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                                    <div>
+                                        <h5 class="font-bold text-sm text-white">Chief Okenwa's Victory</h5>
+                                        <p class="text-xs text-emerald-300 mt-1">Resolving 5-Year Disputes</p>
+                                    </div>
+                                </button>
+                                <button onclick="switchStoryTab(2)" id="story-btn-2" class="story-tab-btn w-full text-left p-4 rounded-2xl border border-emerald-800/80 bg-emerald-900/20 hover:bg-emerald-900/40 transition-all duration-300 flex items-start gap-4">
+                                    <span class="w-7 h-7 rounded-full bg-emerald-800 text-emerald-200 font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                                    <div>
+                                        <h5 class="font-bold text-sm text-white">Our Modern Promise</h5>
+                                        <p class="text-xs text-emerald-300 mt-1">Unwavering Integrity Today</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-emerald-800/80 text-xs text-emerald-300/80">
+                            <i class="fa-solid fa-quote-left text-gold-400 text-lg mr-2"></i>
+                            "Real estate isn't just about trading land—it's about giving families a place to stand without fear."
+                        </div>
+                    </div>
+
+                    <!-- Right: Story Panel Display -->
+                    <div class="lg:col-span-8 bg-sand border border-emerald-100 rounded-3xl p-6 sm:p-10 shadow-lg flex flex-col justify-between">
+                        
+                        <div id="story-content-container" class="space-y-6">
+                            <!-- Chapter 1 content (Default) -->
+                            <div id="story-chapter-0" class="story-chapter transition-opacity duration-500">
+                                <span class="text-xs font-bold text-gold-600 uppercase tracking-widest">Chapter 1: The Turning Point</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emerald-950 mt-2 mb-4">The Red Earth of Okpanam (2018)</h3>
+                                <div class="prose prose-emerald text-slate-700 leading-relaxed space-y-4">
+                                    <p>
+                                        The flood of 2018 almost swallowed the red-earth hills of Okpanam whole. In a fast-growing corner of Asaba, where the red dirt of Delta State sweeps down toward the majestic banks of the River Niger, dozens of families watched their life savings drown in a sea of deceit. 
+                                    </p>
+                                    <p>
+                                        Shady land speculators had sold overlapping plots, boundary markers vanished into waterlogged trenches, and families who dreamed of setting down roots were hit with fraudulent titles, court injunctions, and midnight demolitions.
+                                    </p>
+                                    <p class="font-medium text-emerald-900 bg-emerald-50 p-4 rounded-xl border-l-4 border-gold-500">
+                                        That crisis became the furnace in which <strong>Peaceful Homes Multiconcept Int’l Real Estate</strong> was forged—to put an end to fraudulent titles and real estate heartbreak.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Chapter 2 content -->
+                            <div id="story-chapter-1" class="story-chapter hidden transition-opacity duration-500">
+                                <span class="text-xs font-bold text-gold-600 uppercase tracking-widest">Chapter 2: Restoring Hope</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emerald-950 mt-2 mb-4">Chief Okenwa’s Battle Ground</h3>
+                                <div class="prose prose-emerald text-slate-700 leading-relaxed space-y-4">
+                                    <p>
+                                        Chief Okenwa, a retired civil servant who had spent thirty-five years working for the ministry, poured every kobo of his gratuity into a promising plot in Asaba, only to find three other buyers holding identical deeds for the exact same stretch of dirt. For five agonizing years, his life’s work sat frozen in legal limbo.
+                                    </p>
+                                    <p>
+                                        Peaceful Homes stepped in when others walked away. It required eight grueling months of legal maneuvering, precision boundary re-mapping, and delicate community negotiations. 
+                                    </p>
+                                    <p class="font-medium text-emerald-900 bg-emerald-50 p-4 rounded-xl border-l-4 border-gold-500">
+                                        Where others saw a lost cause, Peaceful Homes saw a promise to keep. We cleared the title, secured an indisputable Certificate of Occupancy, and personally placed the concrete beacons that guaranteed Chief Okenwa’s family legacy was safe.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Chapter 3 content -->
+                            <div id="story-chapter-2" class="story-chapter hidden transition-opacity duration-500">
+                                <span class="text-xs font-bold text-gold-600 uppercase tracking-widest">Chapter 3: The Legacy Today</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-emerald-950 mt-2 mb-4">Securing Asaba’s Future</h3>
+                                <div class="prose prose-emerald text-slate-700 leading-relaxed space-y-4">
+                                    <p>
+                                        Today, as Asaba expands into a bustling metropolis of commerce, culture, and state governance, our founding resolve has never wavered. Peaceful Homes has transformed hundreds of uncertain buyers into proud, stress-free landowners across Delta State.
+                                    </p>
+                                    <p>
+                                        Whether securing residential plots for young professionals buying their first acre or structuring large-scale commercial developments, Peaceful Homes builds its reputation not on square meters sold, but on peace of mind delivered.
+                                    </p>
+                                    <div class="mt-4 p-5 bg-emerald-950 text-white rounded-2xl flex items-center justify-between">
+                                        <div>
+                                            <p class="font-serif text-lg text-gold-400 font-bold">Ready to secure your piece of Asaba?</p>
+                                            <p class="text-xs text-emerald-200">Talk to our legal & verification team today.</p>
+                                        </div>
+                                        <a href="#contact" class="bg-gold-500 text-emerald-950 font-bold px-4 py-2 rounded-lg text-xs hover:bg-gold-400 transition-colors">Contact Us</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Story Controls -->
+                        <div class="flex items-center justify-between border-t border-slate-200 pt-6 mt-6">
+                            <button id="prev-chapter-btn" onclick="prevStoryChapter()" class="text-xs font-bold text-slate-400 hover:text-emerald-900 flex items-center gap-2 disabled:opacity-30" disabled>
+                                <i class="fa-solid fa-chevron-left"></i> Previous Chapter
+                            </button>
+                            <span id="chapter-indicator" class="text-xs text-slate-400 font-semibold">1 of 3</span>
+                            <button id="next-chapter-btn" onclick="nextStoryChapter()" class="text-xs font-bold text-emerald-900 hover:text-gold-600 flex items-center gap-2">
+                                Next Chapter <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CORE VALUE PILLARS ==================== -->
+        <section id="pillars" class="py-20 px-4 sm:px-6 lg:px-8 bg-emerald-950 text-white relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-extrabold uppercase tracking-widest text-gold-400 mb-2">Our Core Pillars</h2>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold">Built on Integrity, Driven by Resilience</h3>
+                    <p class="text-emerald-200/80 mt-4 text-base">We set a new standard for land acquisition across Delta State.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Pillar 1 -->
+                    <div class="bg-emerald-900/50 border border-emerald-800 p-8 rounded-3xl hover:border-gold-500/50 transition-all duration-300 hover:-translate-y-2 group">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-gold-600 to-gold-400 text-emerald-950 flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-gold-500/10 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-stamp"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-white mb-3">Uncompromising Integrity</h4>
+                        <p class="text-emerald-200/70 text-sm leading-relaxed mb-4">
+                            We don't sell promises. Every property in our portfolio is verified directly with the Ministry of Lands and Survey in Asaba, ensuring zero encumbrance or government acquisition conflicts.
+                        </p>
+                        <ul class="text-xs text-gold-300 space-y-2 font-medium">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Ministry Registered Titles</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Transparent Price Policy</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="bg-emerald-900/50 border border-emerald-800 p-8 rounded-3xl hover:border-gold-500/50 transition-all duration-300 hover:-translate-y-2 group">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-gold-600 to-gold-400 text-emerald-950 flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-gold-500/10 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-shield-cat"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-white mb-3">Relentless Resilience</h4>
+                        <p class="text-emerald-200/70 text-sm leading-relaxed mb-4">
+                            Where others see messy communal claims or complex tenure disputes, our legal and surveyor teams put in the work to resolve title snarls and establish clear boundary concrete beacons.
+                        </p>
+                        <ul class="text-xs text-gold-300 space-y-2 font-medium">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Community Dispute Resolution</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Expert Cadastral Mapping</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="bg-emerald-900/50 border border-emerald-800 p-8 rounded-3xl hover:border-gold-500/50 transition-all duration-300 hover:-translate-y-2 group">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-gold-600 to-gold-400 text-emerald-950 flex items-center justify-center text-2xl font-bold mb-6 shadow-lg shadow-gold-500/10 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-heart-shield"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-white mb-3">Guaranteed Peace of Mind</h4>
+                        <p class="text-emerald-200/70 text-sm leading-relaxed mb-4">
+                            Your land investment should let you sleep peacefully at night. We issue full documentation, including Certificate of Occupancy or Registered Survey, backed by our ironclad legal guarantee.
+                        </p>
+                        <ul class="text-xs text-gold-300 space-y-2 font-medium">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> C of O & Deed of Assignment</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-400"></i> Immediate Physical Allocation</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FEATURED ASABA PROPERTIES ==================== -->
+        <section id="properties" class="py-20 px-4 sm:px-6 lg:px-8 bg-sand">
+            <div class="max-w-7xl mx-auto">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <h2 class="text-xs font-extrabold uppercase tracking-widest text-gold-600 mb-2">Prime Real Estate Portfolio</h2>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Featured Properties in Asaba</h3>
+                    </div>
+                    
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="property-filters">
+                        <button onclick="filterProperties('all')" class="prop-filter-btn active bg-emerald-950 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all">All Estates</button>
+                        <button onclick="filterProperties('residential')" class="prop-filter-btn bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 px-4 py-2 rounded-xl text-xs font-bold transition-all">Residential Plots</button>
+                        <button onclick="filterProperties('commercial')" class="prop-filter-btn bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 px-4 py-2 rounded-xl text-xs font-bold transition-all">Commercial</button>
+                        <button onclick="filterProperties('luxury')" class="prop-filter-btn bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 px-4 py-2 rounded-xl text-xs font-bold transition-all">Luxury Haven</button>
+                    </div>
+                </div>
+
+                <!-- Property Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="properties-grid">
+                    
+                    <!-- Card 1 -->
+                    <div class="property-card bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-md hover:shadow-xl transition-all duration-300" data-category="residential">
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=800" alt="Okpanam Hillside Estate" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-4 left-4 bg-emerald-950 text-gold-400 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                                <i class="fa-solid fa-certificate mr-1"></i> C of O Ready
+                            </span>
+                            <span class="absolute bottom-4 right-4 bg-sand text-emerald-950 text-xs font-bold px-3 py-1 rounded-md">
+                                460 Sqm / Plot
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-1 text-gold-600 text-xs font-semibold uppercase mb-1">
+                                <i class="fa-solid fa-location-dot"></i> Okpanam Expressway Corridor, Asaba
+                            </div>
+                            <h4 class="font-serif text-xl font-bold text-emerald-950 mb-2">Okpanam Sanctuary Estate</h4>
+                            <p class="text-slate-600 text-xs mb-4 line-clamp-2">High-ground residential plots with zero flood risks, top-tier electricity access, and verified layout titles.</p>
+                            
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-4">
+                                <div>
+                                    <span class="text-[10px] uppercase text-slate-400 font-bold block">Starting Price</span>
+                                    <span class="text-lg font-bold text-emerald-900">₦8,500,000</span>
+                                </div>
+                                <button onclick="openPropertyModal(1)" class="bg-emerald-50 hover:bg-emerald-900 hover:text-white text-emerald-900 text-xs font-bold px-4 py-2 rounded-xl transition-all">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="property-card bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-md hover:shadow-xl transition-all duration-300" data-category="commercial">
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800" alt="Summit Road Commercial" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-4 left-4 bg-emerald-950 text-gold-400 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                                <i class="fa-solid fa-building mr-1"></i> Commercial Title
+                            </span>
+                            <span class="absolute bottom-4 right-4 bg-sand text-emerald-950 text-xs font-bold px-3 py-1 rounded-md">
+                                900 Sqm Commercial
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-1 text-gold-600 text-xs font-semibold uppercase mb-1">
+                                <i class="fa-solid fa-location-dot"></i> Summit Road Commercial Axis, Asaba
+                            </div>
+                            <h4 class="font-serif text-xl font-bold text-emerald-950 mb-2">Summit Commercial Plaza Hub</h4>
+                            <p class="text-slate-600 text-xs mb-4 line-clamp-2">Prime commercial plots facing major asphalt arterial roads. Ideal for plaza development or corporate towers.</p>
+                            
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-4">
+                                <div>
+                                    <span class="text-[10px] uppercase text-slate-400 font-bold block">Starting Price</span>
+                                    <span class="text-lg font-bold text-emerald-900">₦28,000,000</span>
+                                </div>
+                                <button onclick="openPropertyModal(2)" class="bg-emerald-50 hover:bg-emerald-900 hover:text-white text-emerald-900 text-xs font-bold px-4 py-2 rounded-xl transition-all">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="property-card bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-md hover:shadow-xl transition-all duration-300" data-category="luxury">
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&q=80&w=800" alt="GRA Phase II Luxury" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-4 left-4 bg-gold-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                                <i class="fa-solid fa-crown mr-1"></i> Premium GRA Title
+                            </span>
+                            <span class="absolute bottom-4 right-4 bg-sand text-emerald-950 text-xs font-bold px-3 py-1 rounded-md">
+                                1,200 Sqm Estate Plot
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-1 text-gold-600 text-xs font-semibold uppercase mb-1">
+                                <i class="fa-solid fa-location-dot"></i> GRA Phase II Extension, Asaba
+                            </div>
+                            <h4 class="font-serif text-xl font-bold text-emerald-950 mb-2">Grand Horizon Luxury Haven</h4>
+                            <p class="text-slate-600 text-xs mb-4 line-clamp-2">Exclusive gated community with paved roads, drainage, solar streetlights, and direct governor's consent verification.</p>
+                            
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-4">
+                                <div>
+                                    <span class="text-[10px] uppercase text-slate-400 font-bold block">Starting Price</span>
+                                    <span class="text-lg font-bold text-emerald-900">₦45,000,000</span>
+                                </div>
+                                <button onclick="openPropertyModal(3)" class="bg-emerald-50 hover:bg-emerald-900 hover:text-white text-emerald-900 text-xs font-bold px-4 py-2 rounded-xl transition-all">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TITLE VERIFICATION CHECKLIST TOOL ==================== -->
+        <section id="verification-tool" class="py-20 px-4 sm:px-6 lg:px-8 bg-emerald-900 text-white relative">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="bg-gold-500/20 text-gold-400 text-xs font-bold px-3 py-1 rounded-full uppercase border border-gold-400/30">Interactive Buyer Tool</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-3">Delta State "Peace of Mind" Land Checker</h2>
+                    <p class="text-emerald-200/80 text-sm mt-2">Checking property in Asaba? Select the parameters below to evaluate your title safety score.</p>
+                </div>
+
+                <div class="bg-emerald-950 rounded-3xl p-6 sm:p-10 border border-emerald-800 shadow-2xl">
+                    <form id="checker-form" class="space-y-6" onsubmit="event.preventDefault(); calculateSafetyScore();">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-gold-400 uppercase mb-2">1. Current Document Offered</label>
+                                <select id="doc-type" class="w-full bg-emerald-900 border border-emerald-700 text-white text-sm rounded-xl p-3 focus:border-gold-500 focus:outline-none">
+                                    <option value="35">Government Certificate of Occupancy (C of O)</option>
+                                    <option value="25">Registered Survey & Deed of Assignment</option>
+                                    <option value="15">Gazette / Excision in Process</option>
+                                    <option value="5">Family Power of Attorney Only</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gold-400 uppercase mb-2">2. Ministry Registry Status</label>
+                                <select id="registry-status" class="w-full bg-emerald-900 border border-emerald-700 text-white text-sm rounded-xl p-3 focus:border-gold-500 focus:outline-none">
+                                    <option value="35">Verified at Ministry of Lands & Survey Asaba</option>
+                                    <option value="15">Pending Verification</option>
+                                    <option value="0">Unverified / Seller claims it's authentic</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gold-400 uppercase mb-2">3. Physical Boundary Status</label>
+                                <select id="boundary-status" class="w-full bg-emerald-900 border border-emerald-700 text-white text-sm rounded-xl p-3 focus:border-gold-500 focus:outline-none">
+                                    <option value="15">Beaconed with Cadastral Coordinates</option>
+                                    <option value="5">Roughly demarcated by trees or stakes</option>
+                                    <option value="0">No physical boundary markers</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gold-400 uppercase mb-2">4. Seller Verification</label>
+                                <select id="seller-status" class="w-full bg-emerald-900 border border-emerald-700 text-white text-sm rounded-xl p-3 focus:border-gold-500 focus:outline-none">
+                                    <option value="15">Licensed Firm (e.g. Peaceful Homes)</option>
+                                    <option value="5">Individual Property Broker</option>
+                                    <option value="0">Informal Youth / Community Agent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex justify-center">
+                            <button type="submit" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-emerald-950 font-bold px-8 py-3.5 rounded-xl text-sm shadow-lg">
+                                Evaluate Property Safety Score
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Score Result Container -->
+                    <div id="score-result" class="hidden mt-8 p-6 rounded-2xl bg-emerald-900/80 border border-emerald-700 text-center animate-fade-in">
+                        <div class="inline-block p-4 rounded-full bg-emerald-950 mb-3 border border-gold-500/30">
+                            <span id="score-number" class="text-4xl font-extrabold text-gold-400 font-serif">0</span>
+                            <span class="text-xs text-emerald-300">/ 100</span>
+                        </div>
+                        <h4 id="score-heading" class="text-lg font-bold text-white mb-2">Assessment Result</h4>
+                        <p id="score-feedback" class="text-xs text-emerald-200 max-w-lg mx-auto leading-relaxed"></p>
+                        
+                        <div class="mt-4 pt-4 border-t border-emerald-800">
+                            <a href="../index001.html#book-inspection" class="inline-block text-xs font-bold text-gold-400 hover:text-white underline">
+                                Request Peaceful Homes Free Verification Assistance <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CLIENT TESTIMONIALS ==================== -->
+        <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-extrabold uppercase tracking-widest text-gold-600 mb-2">Testimonials</h2>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Voices of Peace & Ownership</h3>
+                    <p class="text-slate-600 text-base mt-2">Hear from those who secured their land through our transparent framework in Asaba.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Testimonial 1 -->
+                    <div class="bg-sand p-8 rounded-3xl border border-slate-100 shadow-sm relative">
+                        <i class="fa-solid fa-quote-left text-gold-400 text-3xl mb-4 block"></i>
+                        <p class="text-slate-700 text-sm italic leading-relaxed mb-6">
+                            "After losing money in 2017 to fake land agents in Okpanam, I was terrified of trying again. Peaceful Homes took me to the Ministry of Lands in Asaba to verify the title before I paid a single Naira. Today, my duplex is completed!"
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-400 font-bold flex items-center justify-center">
+                                CO
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-950 text-sm">Chief Okenwa</h4>
+                                <p class="text-xs text-slate-500">Retired Civil Servant, Asaba</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="bg-sand p-8 rounded-3xl border border-slate-100 shadow-sm relative">
+                        <i class="fa-solid fa-quote-left text-gold-400 text-3xl mb-4 block"></i>
+                        <p class="text-slate-700 text-sm italic leading-relaxed mb-6">
+                            "As a Nigerian living in the UK, buying land remotely was a huge risk. Peaceful Homes handled the survey, title search, and documentation seamlessly. Highly professional and trustworthy!"
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-400 font-bold flex items-center justify-center">
+                                Dr
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-950 text-sm">Dr. Ngozi Chukwuma</h4>
+                                <p class="text-xs text-slate-500">Diaspora Buyer (UK / Asaba)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="bg-sand p-8 rounded-3xl border border-slate-100 shadow-sm relative">
+                        <i class="fa-solid fa-quote-left text-gold-400 text-3xl mb-4 block"></i>
+                        <p class="text-slate-700 text-sm italic leading-relaxed mb-6">
+                            "Their physical allocation speed is incredible. The day I completed payment for my plot at Summit Commercial axis, my concrete beacons were placed in my presence."
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-400 font-bold flex items-center justify-center">
+                                EB
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-950 text-sm">Engr. Emeka Bello</h4>
+                                <p class="text-xs text-slate-500">Commercial Investor, Delta State</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BOOK INSPECTION & CONTACT ==================== -->
+        <section id="book-inspection" class="py-20 px-4 sm:px-6 lg:px-8 bg-sand border-t border-slate-200">
+            <div class="max-w-7xl mx-auto">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Contact Details -->
+                    <div id="contact" class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-gold-600">Get In Touch</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950 mt-1">Visit Our Asaba Head Office</h2>
+                            <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                                Ready to take the next step toward secure land ownership? Speak with our legal team or book a guided site inspection.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-950 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-950 text-sm">Asaba Corporate Office</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">Nnebisi Road, Near Summit Junction, Asaba, Delta State, Nigeria.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-950 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-950 text-sm">Direct Hotline & WhatsApp</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">+234 (0) 803 000 7890 | +234 (0) 812 555 1234</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-950 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-950 text-sm">Official Email</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">info@peacefulhomesmulticoncept.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-emerald-950 text-white space-y-2">
+                            <h4 class="font-bold text-gold-400 text-sm"><i class="fa-solid fa-clock mr-2"></i>Inspection Hours</h4>
+                            <p class="text-xs text-emerald-200">Monday – Saturday: 9:00 AM – 5:00 PM</p>
+                            <p class="text-xs text-emerald-300/80">Guided chauffeur transport available from our office to inspection sites.</p>
+                        </div>
+                    </div>
+
+                    <!-- Inspection Form -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-xl">
+                            <h3 class="font-serif text-2xl font-bold text-emerald-950 mb-2">Book a Free Site Inspection</h3>
+                            <p class="text-slate-600 text-xs mb-6">Fill out the form below to schedule a physical tour of our verified estates in Asaba.</p>
+
+                            <form id="inspection-form" class="space-y-4" onsubmit="handleInspectionSubmit(event)">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name</label>
+                                        <input type="text" required placeholder="e.g. Chief Emeka Okonjo" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-gold-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone / WhatsApp</label>
+                                        <input type="tel" required placeholder="+234..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-gold-500">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Preferred Estate</label>
+                                        <select class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-gold-500">
+                                            <option>Okpanam Sanctuary Estate</option>
+                                            <option>Summit Commercial Hub</option>
+                                            <option>Grand Horizon GRA Phase II</option>
+                                            <option>General Asaba Consultation</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Preferred Date</label>
+                                        <input type="date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-gold-500">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Additional Notes / Inquiry</label>
+                                    <textarea rows="3" placeholder="Tell us your property requirements or title questions..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-gold-500"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full bg-emerald-950 hover:bg-emerald-900 text-gold-400 font-bold py-4 rounded-xl text-sm transition-all shadow-lg flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Confirm Inspection Booking
+                                </button>
+                            </form>
+                            
+                            <div id="booking-alert" class="hidden mt-4 p-4 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-medium text-center">
+                                <i class="fa-solid fa-circle-check text-emerald-600 text-base mr-1"></i> Your inspection request has been logged! Our Asaba team will contact you shortly.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-emerald-950 text-white border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                
+                <div class="space-y-4 md:col-span-1">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center text-emerald-950 font-bold">
+                            <i class="fa-solid fa-house-lock text-sm"></i>
+                        </div>
+                        <span class="font-serif font-bold text-base text-white tracking-wide">PEACEFUL HOMES</span>
+                    </a>
+                    <p class="text-xs text-emerald-300/80 leading-relaxed">
+                        Multiconcept Int'l Real Estate. Built on integrity, resilience, and secure property ownership in Asaba, Delta State.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-xs text-emerald-200">
+                        <li><a href="#home" class="hover:text-gold-400 transition-colors">Home</a></li>
+                        <li><a href="#story" class="hover:text-gold-400 transition-colors">Our Foundation Story</a></li>
+                        <li><a href="#pillars" class="hover:text-gold-400 transition-colors">Core Pillars</a></li>
+                        <li><a href="#properties" class="hover:text-gold-400 transition-colors">Asaba Properties</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-4">Legal & Verification</h4>
+                    <ul class="space-y-2 text-xs text-emerald-200">
+                        <li><a href="#verification-tool" class="hover:text-gold-400 transition-colors">Title Safety Checker</a></li>
+                        <li><span class="text-emerald-400">Ministry Registry Compliance</span></li>
+                        <li><span class="text-emerald-400">Certificate of Occupancy Verification</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-4">Connect With Us</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-emerald-900 border border-emerald-800 flex items-center justify-center text-emerald-200 hover:text-gold-400 hover:border-gold-500 transition-all">
+                            <i class="fa-brands fa-facebook-f text-xs"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-emerald-900 border border-emerald-800 flex items-center justify-center text-emerald-200 hover:text-gold-400 hover:border-gold-500 transition-all">
+                            <i class="fa-brands fa-instagram text-xs"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-emerald-900 border border-emerald-800 flex items-center justify-center text-emerald-200 hover:text-gold-400 hover:border-gold-500 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-t border-emerald-900 pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-emerald-400/70 gap-4">
+                <p>&copy; <span id="current-year"></span> Peaceful Homes Multiconcept Int'l Real Estate. All rights reserved.</p>
+                <p>Designed for Asaba & Delta State Property Security.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PROPERTY DETAILS MODAL ==================== -->
+    <div id="property-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-in relative">
+            <button onclick="closePropertyModal()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-emerald-950 text-white flex items-center justify-center hover:bg-gold-500 hover:text-emerald-950 transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content" class="p-6 sm:p-8">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Set dynamic year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Interactive Story Reader Tabs
+        let currentChapter = 0;
+        const totalChapters = 3;
+
+        function switchStoryTab(index) {
+            currentChapter = index;
+            updateStoryView();
+        }
+
+        function nextStoryChapter() {
+            if (currentChapter < totalChapters - 1) {
+                currentChapter++;
+                updateStoryView();
+            }
+        }
+
+        function prevStoryChapter() {
+            if (currentChapter > 0) {
+                currentChapter--;
+                updateStoryView();
+            }
+        }
+
+        function updateStoryView() {
+            // Update Tab Buttons
+            for (let i = 0; i < totalChapters; i++) {
+                const btn = document.getElementById(`story-btn-${i}`);
+                const chapter = document.getElementById(`story-chapter-${i}`);
+                
+                if (i === currentChapter) {
+                    btn.classList.add('active', 'border-gold-500', 'bg-emerald-900/60');
+                    btn.classList.remove('border-emerald-800/80', 'bg-emerald-900/20');
+                    chapter.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('active', 'border-gold-500', 'bg-emerald-900/60');
+                    btn.classList.add('border-emerald-800/80', 'bg-emerald-900/20');
+                    chapter.classList.add('hidden');
+                }
+            }
+
+            // Controls state
+            document.getElementById('prev-chapter-btn').disabled = (currentChapter === 0);
+            document.getElementById('next-chapter-btn').disabled = (currentChapter === totalChapters - 1);
+            document.getElementById('chapter-indicator').textContent = `${currentChapter + 1} of ${totalChapters}`;
+        }
+
+        // Property Portfolio Filtering
+        function filterProperties(category) {
+            const cards = document.querySelectorAll('.property-card');
+            const buttons = document.querySelectorAll('.prop-filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'bg-emerald-950', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700');
+            });
+
+            event.currentTarget.classList.add('active', 'bg-emerald-950', 'text-white');
+            event.currentTarget.classList.remove('bg-white', 'text-slate-700');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Property Modal Data & Handlers
+        const propertyData = {
+            1: {
+                title: "Okpanam Sanctuary Estate",
+                location: "Okpanam Hillside Corridor, Asaba",
+                price: "₦8,500,000",
+                size: "460 Sqm per Plot",
+                titleType: "Government Certificate of Occupancy (C of O)",
+                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=800",
+                description: "Situated on the elevated high grounds of Okpanam, this estate is 100% free from flood vulnerabilities. Fully surveyed with registered cadastral layout, ideal for immediate home construction.",
+                features: ["Dry High-Ground Topography", "Paved Access Road", "Verified C of O Record", "Electricity & Drainage Infrastructure"]
+            },
+            2: {
+                title: "Summit Commercial Plaza Hub",
+                location: "Summit Road Commercial Axis, Asaba",
+                price: "₦28,000,000",
+                size: "900 Sqm Commercial Plot",
+                titleType: "Registered Commercial Title",
+                image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800",
+                description: "High-visibility commercial plot along Summit Road. Surrounded by financial institutions and corporate offices. Comes with complete Governor's Consent approval for multi-story commercial development.",
+                features: ["High Foot Traffic Corner", "Dual Access Arterial Roads", "Commercial Approval Ready", "Immediate Physical Allocation"]
+            },
+            3: {
+                title: "Grand Horizon Luxury Haven",
+                location: "GRA Phase II Extension, Asaba",
+                price: "₦45,000,000",
+                size: "1,200 Sqm Estate Plot",
+                titleType: "Federal / State GRA Title",
+                image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&q=80&w=800",
+                description: "An elite gated community designed for high-net-worth individuals in Asaba GRA Phase II. Complete perimeter fencing, 24/7 security gate, and underground utility channels.",
+                features: ["Gated Private Security", "Underground Drainage", "Solar Street Lighting", "Unencumbered Clean Title"]
+            }
+        };
+
+        function openPropertyModal(id) {
+            const data = propertyData[id];
+            if (!data) return;
+
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <img src="${data.image}" alt="${data.title}" class="w-full h-56 object-cover rounded-2xl mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">${data.location}</span>
+                <h3 class="font-serif text-2xl font-bold text-emerald-950 mt-1 mb-2">${data.title}</h3>
+                
+                <div class="flex items-center gap-4 my-4 p-4 bg-sand rounded-xl border border-slate-200">
+                    <div>
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Price</span>
+                        <span class="text-xl font-bold text-emerald-950">${data.price}</span>
+                    </div>
+                    <div class="border-l border-slate-300 pl-4">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Title Document</span>
+                        <span class="text-xs font-bold text-emerald-800">${data.titleType}</span>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 text-xs leading-relaxed mb-6">${data.description}</p>
+
+                <h4 class="font-bold text-emerald-950 text-xs uppercase mb-3">Key Highlights</h4>
+                <ul class="grid grid-cols-2 gap-2 text-xs text-slate-700 mb-6">
+                    ${data.features.map(f => `<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-gold-500"></i> ${f}</li>`).join('')}
+                </ul>
+
+                <a href="#book-inspection" onclick="closePropertyModal()" class="block text-center w-full bg-emerald-950 hover:bg-emerald-900 text-gold-400 font-bold py-3 rounded-xl text-xs transition-colors">
+                    Schedule Inspection for this Plot
+                </a>
+            `;
+
+            document.getElementById('property-modal').classList.remove('hidden');
+        }
+
+        function closePropertyModal() {
+            document.getElementById('property-modal').classList.add('hidden');
+        }
+
+        // Safety Score Calculator
+        function calculateSafetyScore() {
+            const doc = parseInt(document.getElementById('doc-type').value);
+            const reg = parseInt(document.getElementById('registry-status').value);
+            const bound = parseInt(document.getElementById('boundary-status').value);
+            const seller = parseInt(document.getElementById('seller-status').value);
+
+            const total = doc + reg + bound + seller;
+            
+            const resultBox = document.getElementById('score-result');
+            const scoreNum = document.getElementById('score-number');
+            const scoreHeading = document.getElementById('score-heading');
+            const scoreFeedback = document.getElementById('score-feedback');
+
+            scoreNum.textContent = total;
+            resultBox.classList.remove('hidden');
+
+            if (total >= 85) {
+                scoreHeading.textContent = "High Title Security (Peaceful Ownership Ready)";
+                scoreHeading.className = "text-lg font-bold text-gold-400 mb-2";
+                scoreFeedback.textContent = "This property demonstrates solid title documentation and minimal risk of government acquisition or double allocation in Delta State.";
+            } else if (total >= 50) {
+                scoreHeading.textContent = "Moderate Risk (Needs Further Ministry Verification)";
+                scoreHeading.className = "text-lg font-bold text-amber-400 mb-2";
+                scoreFeedback.textContent = "Caution advised. We strongly recommend performing a legal search at the Ministry of Lands & Survey in Asaba prior to committing funds.";
+            } else {
+                scoreHeading.textContent = "High Risk Property (Extreme Caution)";
+                scoreHeading.className = "text-lg font-bold text-red-400 mb-2";
+                scoreFeedback.textContent = "Critical warning: High probability of encumbrance, boundary dispute, or missing legal titles. Do not pay without professional title resolution.";
+            }
+        }
+
+        // Inspection Form Submit
+        function handleInspectionSubmit(e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('booking-alert');
+            alertBox.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

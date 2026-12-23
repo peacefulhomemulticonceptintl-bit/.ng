@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mane Upscaler — Image Studio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:#334155;border-radius:8px}
+.checker{background-color:#111827;background-image:linear-gradient(45deg,#263244 25%,transparent 25%),linear-gradient(-45deg,#263244 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#263244 75%),linear-gradient(-45deg,transparent 75%,#263244 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.range{accent-color:#38bdf8}.tab.active{background:#0c4a6e;color:#bae6fd;border-color:#0284c7}
+canvas{max-width:100%;max-height:100%;object-fit:contain;touch-action:none}
+.btn{transition:.18s}.btn:disabled{opacity:.4;cursor:not-allowed}
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+<header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+ <div class="max-w-[1500px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
+  <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 grid place-items-center text-xl font-black shadow-lg shadow-sky-900/40">M</div><div><h1 class="font-bold tracking-tight">Mane <span class="text-sky-400">Upscaler</span></h1><p class="text-[11px] text-slate-400">AI cutout · precision retouch · high-resolution PNG</p></div></div>
+  <div class="hidden sm:flex items-center gap-2 text-xs text-emerald-300 border border-emerald-900 bg-emerald-950/40 px-3 py-2 rounded-full"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Browser-based workspace</div>
+ </div>
+</header>
+<main class="max-w-[1500px] mx-auto p-4 lg:p-6">
+ <div class="grid grid-cols-1 xl:grid-cols-[390px_minmax(0,1fr)] gap-5">
+  <aside class="space-y-4">
+   <section class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+    <div class="flex items-center justify-between mb-3"><h2 class="text-xs uppercase tracking-widest font-bold text-slate-300">01 · Source image</h2><span class="text-[10px] text-slate-500">PNG · JPG · WEBP</span></div>
+    <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+    <button id="uploadBtn" class="w-full rounded-xl border-2 border-dashed border-slate-700 hover:border-sky-500 bg-slate-950/70 p-5 text-center btn">
+      <span class="text-3xl text-sky-400">⇧</span><span class="block mt-2 text-sm font-semibold">Choose or drop an image</span><span class="block text-xs text-slate-500 mt-1">For best results, use a clear, well-lit photo</span>
+    </button>
+    <div id="sourceMeta" class="hidden mt-3 p-3 rounded-xl bg-slate-950 flex gap-3 items-center"><img id="thumb" class="w-14 h-14 rounded-lg object-cover bg-slate-800"><div class="min-w-0"><p id="filename" class="text-xs font-semibold truncate"></p><p id="dimensions" class="text-[11px] text-slate-400 mt-1"></p><button id="replaceBtn" class="text-[11px] text-sky-400 mt-1">Replace image</button></div></div>
+   </section>
+   <section class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4">
+    <div class="flex items-center justify-between"><h2 class="text-xs uppercase tracking-widest font-bold text-slate-300">02 · Background removal</h2><span class="text-[10px] text-sky-300">AI CUTOUT</span></div>
+    <p class="text-xs leading-relaxed text-slate-400">Automatically detect the main subject and remove the surrounding background. First use downloads the AI model and needs an internet connection.</p>
+    <button id="removeBgBtn" disabled class="btn w-full rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 py-3 font-semibold text-sm shadow-lg shadow-sky-950/40">✦ Remove background with AI</button>
+    <div id="aiProgressWrap" class="hidden space-y-2"><div class="flex justify-between text-[11px]"><span id="aiStatus" class="text-slate-300">Preparing AI model…</span><span id="aiPercent" class="text-sky-300">0%</span></div><div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div id="aiBar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 w-0 transition-all"></div></div></div>
+    <div id="aiMessage" class="hidden rounded-lg p-3 text-xs leading-relaxed"></div>
+    <div class="grid grid-cols-2 gap-2"><button id="restoreOriginalBtn" disabled class="btn rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 py-2 text-xs">Restore original</button><button id="clearCutoutBtn" disabled class="btn rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 py-2 text-xs">Reset cutout edits</button></div>
+   </section>
+   <section class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4">
+    <div class="flex items-center justify-between"><h2 class="text-xs uppercase tracking-widest font-bold text-slate-300">03 · Edge repair brush</h2><span id="brushModeLabel" class="text-[10px] text-sky-300">ERASE</span></div>
+    <div class="grid grid-cols-2 gap-2"><button id="eraseMode" class="tab active rounded-lg border border-slate-700 py-2 text-xs font-semibold">⌫ Erase background</button><button id="restoreMode" class="tab rounded-lg border border-slate-700 py-2 text-xs font-semibold">↶ Restore subject</button></div>
+    <div><div class="flex justify-between text-xs mb-2"><label for="brushSize">Brush size</label><span id="brushSizeVal" class="text-sky-300">36 px</span></div><input id="brushSize" class="range w-full" type="range" min="5" max="180" value="36"></div>
+    <div><div class="flex justify-between text-xs mb-2"><label for="brushSoftness">Edge softness</label><span id="brushSoftVal" class="text-sky-300">65%</span></div><input id="brushSoftness" class="range w-full" type="range" min="0" max="100" value="65"></div>
+    <p class="text-[11px] text-slate-500 leading-relaxed">Use Erase to remove leftover background. Use Restore to paint details back from the AI cutout. Brush changes are applied to the transparent result.</p>
+    <div class="grid grid-cols-2 gap-2"><button id="undoBtn" disabled class="btn rounded-lg border border-slate-700 bg-slate-800 py-2 text-xs">↶ Undo stroke</button><button id="clearEditsBtn" disabled class="btn rounded-lg border border-slate-700 bg-slate-800 py-2 text-xs">Clear brush edits</button></div>
+   </section>
+   <section class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4">
+    <h2 class="text-xs uppercase tracking-widest font-bold text-slate-300">04 · Export settings</h2>
+    <div><label class="text-xs text-slate-400 block mb-2">Maximum output size</label><div class="grid grid-cols-2 gap-2"><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="resolution" value="4k"><span class="block text-center rounded-xl border border-slate-700 bg-slate-950 py-3 peer-checked:border-sky-500 peer-checked:bg-sky-950"><b class="block text-sm">4K</b><small class="text-slate-500">3,840 px edge</small></span></label><label class="cursor-pointer"><input class="peer sr-only" type="radio" name="resolution" value="8k" checked><span class="block text-center rounded-xl border border-slate-700 bg-slate-950 py-3 peer-checked:border-sky-500 peer-checked:bg-sky-950"><b class="block text-sm text-sky-300">8K</b><small class="text-slate-500">7,680 px edge</small></span></label></div></div>
+    <div class="rounded-xl border border-sky-900/70 bg-sky-950/30 p-3 text-[11px] leading-relaxed text-slate-300">The selected size is a maximum. Exports are limited to 40 megapixels, so some images may have a shorter longest edge to stay within this limit. Transparent PNG is preserved.</div>
+    <button id="exportBtn" disabled class="btn w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-3 font-semibold text-sm shadow-lg shadow-emerald-950/30">Download 8K transparent PNG</button>
+    <p id="exportStatus" class="text-[11px] text-slate-500 text-center">Upload an image to begin.</p>
+   </section>
+  </aside>
+  <section class="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5 flex flex-col min-h-[680px]">
+   <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h2 class="text-xs uppercase tracking-widest font-bold text-slate-300">Workspace preview</h2><p class="text-[11px] text-slate-500 mt-1">Transparent checkerboard · fit-to-screen preview</p></div><div class="flex gap-2"><button id="showOriginalBtn" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-[11px]">Original</button><button id="showResultBtn" class="rounded-lg border border-sky-700 bg-sky-950 px-3 py-2 text-[11px] text-sky-200">Cutout</button><label class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-[11px] cursor-pointer">Preview bg <input id="previewBg" type="color" value="#202938" class="ml-1 w-5 h-4 align-middle bg-transparent border-0"></label></div></div>
+   <div id="previewArea" class="checker relative flex-1 min-h-[480px] rounded-xl border border-slate-800 overflow-hidden grid place-items-center p-4">
+    <div id="emptyState" class="text-center max-w-sm"><div class="text-5xl mb-4 text-slate-600">▧</div><p class="font-semibold text-slate-300">Your image will appear here</p><p class="text-xs text-slate-500 mt-2">Upload an image, remove its background, then refine the edges with the brush.</p></div>
+    <canvas id="previewCanvas" class="hidden"></canvas>
+    <div id="brushCursor" class="hidden pointer-events-none absolute rounded-full border-2 border-white/90 shadow-[0_0_0_1px_#111827]" style="width:36px;height:36px"></div>
+   </div>
+   <div class="mt-4 flex flex-wrap justify-between gap-2 text-[11px] text-slate-500"><span id="previewInfo">No image loaded</span><span>Output limit: 8K · PNG</span></div>
+  </section>
+ </div>
+</main>
+<footer class="max-w-[1500px] mx-auto px-4 pb-6 text-center text-[11px] text-slate-600">Mane Upscaler · AI background removal runs in your browser using a downloadable model.</footer>
+<script type="module">
+const $=id=>document.getElementById(id);
+const fileInput=$('fileInput'), uploadBtn=$('uploadBtn'), previewCanvas=$('previewCanvas'),ctx=previewCanvas.getContext('2d',{willReadFrequently:true});
+let originalImage=null,originalUrl=null,cutoutImage=null,cutoutUrl=null,workingCanvas=null,workingCtx=null,undoStack=[],brushMode='erase',isDrawing=false,lastPoint=null,showing='result',aiModulePromise=null,sourceName='image';
+const setMessage=(msg,type='info')=>{const el=$('aiMessage');el.textContent=msg;el.className='rounded-lg p-3 text-xs leading-relaxed '+(type==='error'?'bg-rose-950/60 text-rose-200 border border-rose-900':type==='success'?'bg-emerald-950/60 text-emerald-200 border border-emerald-900':'bg-sky-950/50 text-sky-200 border border-sky-900');el.classList.remove('hidden')};
+const setButtons=()=>{const ready=!!originalImage;$('removeBgBtn').disabled=!ready;$('restoreOriginalBtn').disabled=!ready;$('exportBtn').disabled=!(workingCanvas||originalImage);$('clearCutoutBtn').disabled=!workingCanvas;$('undoBtn').disabled=!undoStack.length;$('clearEditsBtn').disabled=!workingCanvas};
+function revoke(url){if(url)URL.revokeObjectURL(url)}
+function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('The image could not be opened.'));img.src=src})}
+async function loadFile(file){if(!file||!file.type.startsWith('image/'))return;if(file.size>50*1024*1024){setMessage('This file is larger than 50 MB. Please choose a smaller image.','error');return}
+ const url=URL.createObjectURL(file);try{const img=await loadImage(url);revoke(originalUrl);revoke(cutoutUrl);originalUrl=url;originalImage=img;cutoutImage=null;cutoutUrl=null;workingCanvas=null;workingCtx=null;undoStack=[];sourceName=file.name.replace(/\.[^.]+$/,'')||'image';$('thumb').src=url;$('filename').textContent=file.name;$('dimensions').textContent=`${img.naturalWidth.toLocaleString()} × ${img.naturalHeight.toLocaleString()} px · ${(file.size/1048576).toFixed(1)} MB`;$('sourceMeta').classList.remove('hidden');$('emptyState').classList.add('hidden');$('previewCanvas').classList.remove('hidden');$('previewInfo').textContent=`Original: ${img.naturalWidth} × ${img.naturalHeight} px`;drawPreview();setButtons();$('exportStatus').textContent='Ready to remove background or export.';$('aiMessage').classList.add('hidden')}catch(e){revoke(url);setMessage(e.message,'error')}}
+function drawPreview(){if(!originalImage)return;const source=showing==='original'||!workingCanvas?originalImage:workingCanvas;const w=source.width||source.naturalWidth,h=source.height||source.naturalHeight;const maxW=Math.max(100,$('previewArea').clientWidth-40),maxH=Math.max(100,$('previewArea').clientHeight-40),scale=Math.min(maxW/w,maxH/h,1);previewCanvas.width=Math.max(1,Math.round(w*scale));previewCanvas.height=Math.max(1,Math.round(h*scale));ctx.clearRect(0,0,previewCanvas.width,previewCanvas.height);ctx.drawImage(source,0,0,previewCanvas.width,previewCanvas.height);previewCanvas.style.width=previewCanvas.width+'px';previewCanvas.style.height=previewCanvas.height+'px';}
+function initWorking(blob){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(blob);const img=new Image();img.onload=()=>{workingCanvas=document.createElement('canvas');workingCanvas.width=img.naturalWidth;workingCanvas.height=img.naturalHeight;workingCtx=workingCanvas.getContext('2d',{willReadFrequently:true});workingCtx.drawImage(img,0,0);cutoutImage=img;revoke(cutoutUrl);cutoutUrl=u;undoStack=[];showing='result';drawPreview();setButtons();resolve()};img.onerror=()=>{revoke(u);reject(new Error('Could not prepare the transparent image.'))};img.src=u})}
+uploadBtn.addEventListener('click',()=>fileInput.click());$('replaceBtn').addEventListener('click',()=>fileInput.click());fileInput.addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0]);fileInput.value=''});
+['dragover','dragenter'].forEach(ev=>uploadBtn.addEventListener(ev,e=>{e.preventDefault();uploadBtn.classList.add('border-sky-400','bg-sky-950/30')}));
+['dragleave','drop'].forEach(ev=>uploadBtn.addEventListener(ev,e=>{e.preventDefault();uploadBtn.classList.remove('border-sky-400','bg-sky-950/30')}));
+uploadBtn.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)loadFile(f)});
+$('removeBgBtn').addEventListener('click',async()=>{if(!originalImage)return;const btn=$('removeBgBtn');btn.disabled=true;$('aiProgressWrap').classList.remove('hidden');$('aiStatus').textContent='Loading background-removal model…';$('aiPercent').textContent='';$('aiBar').style.width='8%';setMessage('The AI model may take a while to download the first time. Keep this tab open.');try{
+ if(!aiModulePromise)aiModulePromise=import('https://esm.sh/@imgly/background-removal@1.5.5');
+ const mod=await aiModulePromise;const source=originalUrl;const blob=await mod.removeBackground(source,{model:'isnet_fp16',output:{format:'image/png',quality:1},progress:(key,current,total)=>{const pct=total?Math.round(current/total*100):0;$('aiStatus').textContent=key==='fetch'?'Downloading AI model…':key==='compute'?'Detecting subject and removing background…':'Processing image…';$('aiPercent').textContent=pct+'%';$('aiBar').style.width=Math.max(8,pct)+'%'}});
+ await initWorking(blob);$('aiStatus').textContent='Background removed successfully';$('aiPercent').textContent='100%';$('aiBar').style.width='100%';setMessage('Background removed. Zoom is fitted to the workspace. Use Erase to clean leftover background or Restore to bring back subject details.','success');$('previewInfo').textContent=`Transparent cutout: ${workingCanvas.width.toLocaleString()} × ${workingCanvas.height.toLocaleString()} px`; 
+ }catch(err){console.error(err);setMessage('Background removal could not finish. Check your internet connection and try again. If this keeps happening, use a modern Chrome/Edge browser. Details: '+(err.message||'Unknown error'),'error');$('aiStatus').textContent='AI removal failed'}finally{btn.disabled=false;setButtons()}});
+$('restoreOriginalBtn').addEventListener('click',()=>{if(!originalImage)return;workingCanvas=null;workingCtx=null;cutoutImage=null;revoke(cutoutUrl);cutoutUrl=null;undoStack=[];showing='original';drawPreview();setButtons();$('previewInfo').textContent=`Original image: ${originalImage.naturalWidth} × ${originalImage.naturalHeight} px`;setMessage('Original image restored. Run AI background removal again to create a new cutout.')});
+$('clearCutoutBtn').addEventListener('click',()=>{if(!cutoutImage)return;workingCanvas.width=cutoutImage.naturalWidth;workingCanvas.height=cutoutImage.naturalHeight;workingCtx=workingCanvas.getContext('2d',{willReadFrequently:true});workingCtx.drawImage(cutoutImage,0,0);undoStack=[];showing='result';drawPreview();setButtons();setMessage('Brush edits cleared. The original AI cutout has been restored.','success')});
+$('eraseMode').addEventListener('click',()=>setBrushMode('erase'));$('restoreMode').addEventListener('click',()=>setBrushMode('restore'));
+function setBrushMode(mode){brushMode=mode;$('eraseMode').classList.toggle('active',mode==='erase');$('restoreMode').classList.toggle('active',mode==='restore');$('brushModeLabel').textContent=mode.toUpperCase()}
+$('brushSize').addEventListener('input',e=>{$('brushSizeVal').textContent=e.target.value+' px'});$('brushSoftness').addEventListener('input',e=>{$('brushSoftVal').textContent=e.target.value+'%'});
+function canvasPoint(e){const r=previewCanvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*workingCanvas.width,y:(e.clientY-r.top)/r.height*workingCanvas.height}}
+function paint(point){const size=Number($('brushSize').value),soft=Number($('brushSoftness').value)/100,r=size/2;workingCtx.save();workingCtx.beginPath();workingCtx.arc(point.x,point.y,r,0,Math.PI*2);workingCtx.clip();if(brushMode==='erase'){const g=workingCtx.createRadialGradient(point.x,point.y,r*(1-soft),point.x,point.y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');workingCtx.globalCompositeOperation='destination-out';workingCtx.fillStyle=g;workingCtx.fillRect(point.x-r,point.y-r,size,size)}else if(cutoutImage){workingCtx.globalCompositeOperation='source-over';workingCtx.globalAlpha=1;workingCtx.drawImage(cutoutImage,0,0)}workingCtx.restore()}
+function saveUndo(){if(!workingCanvas)return;try{undoStack.push(workingCtx.getImageData(0,0,workingCanvas.width,workingCanvas.height));if(undoStack.length>5)undoStack.shift();}catch(e){setMessage('Undo snapshot could not be stored because this image is very large.','error')}}
+previewCanvas.addEventListener('pointerdown',e=>{if(!workingCanvas||showing==='original')return;isDrawing=true;previewCanvas.setPointerCapture(e.pointerId);saveUndo();lastPoint=canvasPoint(e);paint(lastPoint);drawPreview()});
+previewCanvas.addEventListener('pointermove',e=>{if(!isDrawing||!workingCanvas)return;const p=canvasPoint(e);const dx=p.x-lastPoint.x,dy=p.y-lastPoint.y,dist=Math.hypot(dx,dy),step=Math.max(2,Number($('brushSize').value)/5);for(let i=1;i<=Math.ceil(dist/step);i++){const t=i/Math.ceil(dist/step);paint({x:lastPoint.x+dx*t,y:lastPoint.y+dy*t})}lastPoint=p;drawPreview()});
+function stopDraw(){if(isDrawing){isDrawing=false;lastPoint=null;setButtons()}}previewCanvas.addEventListener('pointerup',stopDraw);previewCanvas.addEventListener('pointercancel',stopDraw);previewCanvas.addEventListener('pointerleave',e=>{if(!isDrawing)$('brushCursor').classList.add('hidden')});
+$('undoBtn').addEventListener('click',()=>{const data=undoStack.pop();if(data){workingCtx.putImageData(data,0,0);drawPreview();setButtons()}});
+$('clearEditsBtn').addEventListener('click',()=>$('clearCutoutBtn').click());
+$('showOriginalBtn').addEventListener('click',()=>{showing='original';drawPreview();$('showOriginalBtn').className='rounded-lg border border-sky-700 bg-sky-950 px-3 py-2 text-[11px] text-sky-200';$('showResultBtn').className='rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-[11px]';});
+$('showResultBtn').addEventListener('click',()=>{showing='result';drawPreview();$('showResultBtn').className='rounded-lg border border-sky-700 bg-sky-950 px-3 py-2 text-[11px] text-sky-200';$('showOriginalBtn').className='rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-[11px]';});
+$('previewBg').addEventListener('input',e=>{$('previewArea').style.backgroundImage='none';$('previewArea').style.backgroundColor=e.target.value});
+window.addEventListener('resize',()=>{if(originalImage)drawPreview()});
+$('exportBtn').addEventListener('click',async()=>{if(!originalImage)return;const btn=$('exportBtn');btn.disabled=true;$('exportStatus').textContent='Preparing high-resolution PNG…';try{const source=workingCanvas||originalImage;const sw=source.width||source.naturalWidth,sh=source.height||source.naturalHeight;const edge=document.querySelector('input[name="resolution"]:checked').value==='8k'?7680:3840;const scale=Math.min(edge/Math.max(sw,sh),Math.sqrt(40000000/(sw*sh)));const w=Math.max(1,Math.floor(sw*scale)),h=Math.max(1,Math.floor(sh*scale));const out=document.createElement('canvas');out.width=w;out.height=h;const c=out.getContext('2d',{alpha:true});if(!c)throw new Error('Your browser could not allocate an export canvas.');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(source,0,0,w,h);const blob=await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(new Error('PNG encoding failed. Please try a smaller output size.')),'image/png'));const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`ManeUpscaler-${edge===7680?'8K':'4K'}-${sourceName}-transparent.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>revoke(url),15000);$('exportStatus').textContent=`Downloaded ${w.toLocaleString()} × ${h.toLocaleString()} PNG · ${(blob.size/1048576).toFixed(1)} MB`;out.width=out.height=1}catch(err){$('exportStatus').textContent=err.message||'Export failed. Try 4K.'}finally{btn.disabled=false}});
+document.querySelectorAll('input[name="resolution"]').forEach(r=>r.addEventListener('change',()=>{$('exportBtn').textContent=`Download ${r.value.toUpperCase()} transparent PNG`}));
+setButtons();
+</script>
+</body>
+</html>
